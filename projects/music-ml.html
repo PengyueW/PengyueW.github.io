@@ -349,12 +349,13 @@
             <div class="section-eyebrow mb-2">The idea</div>
             <h2 class="display-5 fw-bold mb-4">What it's meant to become</h2>
             <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
-                The goal is a model you can hand a composer name — or eventually a plain-English
-                description — and get back an original piece of piano music that genuinely sounds
-                like it belongs to that style: correct harmonic language, idiomatic cadences, and
-                the phrasing quirks that distinguish Bach from Debussy. Not a remix of training
-                data, and not generic "AI piano" — music shaped by the same theory a human composer
-                would have learned.
+                The goal is a model you can hand a composer name, or eventually a plain-English
+                description, and get back an original piece of piano music that genuinely sounds
+                like it belongs to that style with correct harmonic language, idiomatic cadences, and
+                the phrasing techniques that distinguish Bach from Debussy. It would not a remix of training
+                dat and not generic generative music, but rather music shaped by the same theory backbone
+                a human composer would have learned, so the theory is more important than the sound,
+                allowing for the small nuances in composition style.
             </p>
         </div>
     </section>
@@ -375,7 +376,7 @@
                     <ul>
                         <li>Decoder-only transformer (GPT-style) trained from scratch — 6 layers, 512-dim, 8 heads</li>
                         <li>Trained on MAESTRO + GiantMIDI, merged into 68 labelled composers</li>
-                        <li>150 epochs completed on a Kaggle T4 GPU</li>
+                        <li>100 epochs completed on a Kaggle T4 GPU</li>
                         <li>Generates autoregressive piano performances conditioned on composer style</li>
                     </ul>
                 </div>
@@ -391,8 +392,9 @@
                     <h3>Music Theory &amp; Era Conditioning</h3>
                     <ul>
                         <li>Auxiliary key/chord prediction heads grounded in real harmonic analysis</li>
-                        <li>A 6-era embedding (Baroque → Modern) so the model generalizes era-level style, not just 68 isolated composers</li>
-                        <li>Per-composer sampling constraints — e.g. strict dominant resolution for Bach, permitted parallel fifths for Debussy — encoded from an 8,000-line music theory reference covering all 68 composers</li>
+                        <li>A 6-era embedding (Baroque to Modern) so the model generalizes era-level style, not just 68 isolated composers</li>
+                        <li>Per-composer sampling constraints, e.g. strict dominant resolution for Bach, permitted parallel fifths for Debussy, encoded from an 8,000-line music theory reference covering all 68 composers. This was done by Claude.</li>
+                        <li>50 further epochs trained on top of the existing 100 epochs baseline on Kaggle T4 GPU</li>
                         <li>Next up: run the fine-tuning pass and evaluate in-key rate, harmonic consistency, and per-composer style accuracy</li>
                     </ul>
                 </div>
@@ -451,28 +453,28 @@
                     <div class="arch-card">
                         <span class="arch-icon">📐</span>
                         <div class="arch-title">Theory-Grounded Losses</div>
-                        <div class="arch-desc">Auxiliary key and chord prediction heads — supervised with real music-theory labels extracted via music21 — keep the model honest about harmony, not just note statistics.</div>
+                        <div class="arch-desc">Auxiliary key and chord prediction heads supervised with real music-theory labels extracted via music21 (by Claude) tunes the theory.</div>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <div class="arch-card">
                         <span class="arch-icon">✍️</span>
                         <div class="arch-title">Per-Composer Constraints</div>
-                        <div class="arch-desc">Sampling-time rules — in-key bias, parallel-fifth handling, augmented-second use, cadence preference — tuned individually for all 68 composers.</div>
+                        <div class="arch-desc">Sampling-time rules, in-key bias, parallel-fifth handling, augmented-second use, cadence preference, etc. tuned individually for all 68 composers.</div>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <div class="arch-card">
                         <span class="arch-icon">🔬</span>
-                        <div class="arch-title">8,000-Line Theory Reference</div>
-                        <div class="arch-desc">A from-scratch counterpoint &amp; harmony reference plus individual style profiles for every composer in the dataset — the specification the model's constraints are built from.</div>
+                        <div class="arch-title">8,000-Line Theory Reference <br>(by Claude)</div>
+                        <div class="arch-desc">A from-scratch counterpoint &amp; harmony reference plus individual style profiles for every composer in the dataset, so the specification the model's constraints are built from.</div>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <div class="arch-card">
                         <span class="arch-icon">⚙️</span>
-                        <div class="arch-title">Frozen-Backbone Fine-Tuning</div>
-                        <div class="arch-desc">The 150 epochs of base note statistics are frozen during theory fine-tuning, so new conditioning signals are learned without erasing what already works.</div>
+                        <div class="arch-title">Frozen Fine-Tuning</div>
+                        <div class="arch-desc">The 100 epochs of base note statistics are frozen during theory fine-tuning, so new conditioning signals are learned without erasing what already works.</div>
                     </div>
                 </div>
             </div>
@@ -536,17 +538,15 @@
                 </div>
                 <div class="col-lg-6">
                     <div class="source-card">
-                        <h3>🤝 Built with Claude, directed by me</h3>
+                        <h3>Built upon boilerplate decoder model</h3>
                         <p>
-                            I used Claude as an implementation assistant throughout: boilerplate
-                            generation, unit-test scaffolding, and accelerated front-end visuals.
-                            The engineering judgement is mine.
+                            I generated a boilerplate code with Claude, then ran implementation on top of it, including the backbone and the fine-tuning.
                         </p>
                         <ul class="role-list">
-                            <li>I conceptualised the architecture — the tokenisation scheme, what composer and theory conditioning should mean as model inputs, and the staged roadmap from composer-conditioned generation to natural-language prompting.</li>
-                            <li>I peer-reviewed the code and the training runs, and rejected approaches whose musical output did not justify them.</li>
-                            <li>I debugged the inconsistencies and functional flaws — MIDI parsing edge cases, tokenizer round-trip mismatches, loss curves that flattened for the wrong reasons, and conditioning that the model was quietly ignoring.</li>
-                            <li>I guided Claude throughout, deciding which experiment came next and how to judge whether it worked.</li>
+                            <li>I conceptualised the architecture on top of the boilerplate decoder, deciding what composer and theory conditioning should mean as model inputs, and the staged roadmap from composer-conditioned generation to natural-language prompting.</li>
+                            <li>I trained 150 epochs on kaggle in 2 steps, and rejected approaches where the musical output did sound correct.</li>
+                            <li>Research and summary of the musical theory for fine-tuning has been done by Claude.</li>
+                            <li>I debugged the inconsistencies and functional flaws of fine-tuning.</li>
                         </ul>
                     </div>
                 </div>
