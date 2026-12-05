@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upon the Gilded Palace — Pengyue Wang</title>
+    <meta name="description" content="A sandbox roguelike set in Tang-dynasty Chang'an, 750 CE, with a language model that runs on the player's own machine. Now moving from 2D to 3D.">
+    <link href="../bootstrap.min.css" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico?">
+    <script src="../bootstrap.bundle.min.js"></script>
+    <style>
+        :root {
+            --m-violet-1: #9b2c1f;
+            --m-violet-2: #d4a24c;
+            --m-pink: #f0c674;
+            --m-glow: rgba(196, 64, 40, 0.32);
+        }
+
+        body {
+            background-color: #07060c;
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .navbar {
+            font-family: "Cabin Sketch", cursive;
+            z-index: 1000;
+            background: rgba(7, 6, 12, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-brand, .nav-link { padding: 10px 15px !important; }
+
+        /* ---------- Hero ---------- */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 140px 20px 100px;
+            background:
+                radial-gradient(circle at 50% 12%, var(--m-glow), transparent 50%),
+                linear-gradient(180deg, #07060c 0%, #140d22 55%, #07060c 100%);
+        }
+
+        .eq-bars {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 240px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 6px;
+            opacity: 0.35;
+            mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9));
+            -webkit-mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9));
+            pointer-events: none;
+        }
+
+        .eq-bar {
+            width: 8px;
+            border-radius: 4px 4px 0 0;
+            background: linear-gradient(180deg, var(--m-pink), var(--m-violet-2), var(--m-violet-1));
+            animation: eq 1.6s ease-in-out infinite;
+        }
+
+        @keyframes eq {
+            0%, 100% { transform: scaleY(0.25); }
+            50% { transform: scaleY(1); }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 760px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.4);
+            color: #ffc107;
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: .8rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 26px;
+        }
+
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #ffc107;
+            animation: pulse 1.4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,193,7,0.5); }
+            50% { opacity: .6; box-shadow: 0 0 0 6px rgba(255,193,7,0); }
+        }
+
+        .hero-inner h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #fff, #e3c9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-tagline {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 8px;
+        }
+
+        .hero-sub {
+            color: rgba(255,255,255,0.5);
+            font-size: .95rem;
+        }
+
+        /* ---------- Sections ---------- */
+        .section-wrap { padding: 100px 0; }
+
+        .section-eyebrow {
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            font-size: .8rem;
+            color: var(--m-violet-2);
+            font-weight: 600;
+        }
+
+        /* Roadmap */
+        .roadmap-item {
+            display: flex;
+            gap: 22px;
+            position: relative;
+            padding-bottom: 46px;
+        }
+
+        .roadmap-item:last-child { padding-bottom: 0; }
+
+        .roadmap-rail {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 auto;
+        }
+
+        .roadmap-dot {
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 4px;
+            border: 3px solid #07060c;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.15);
+        }
+
+        .roadmap-dot.done { background: #20c997; box-shadow: 0 0 0 2px #20c997; }
+        .roadmap-dot.current { background: #ffc107; box-shadow: 0 0 0 2px #ffc107; animation: pulse 1.4s ease-in-out infinite; }
+        .roadmap-dot.planned { background: transparent; box-shadow: 0 0 0 2px rgba(255,255,255,0.25); }
+
+        .roadmap-line {
+            flex: 1;
+            width: 2px;
+            background: rgba(255,255,255,0.12);
+            margin-top: 6px;
+        }
+
+        .roadmap-item:last-child .roadmap-line { display: none; }
+
+        .roadmap-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 24px 28px;
+            flex: 1;
+        }
+
+        .roadmap-card.current { border-color: rgba(255,193,7,0.4); background: rgba(255,193,7,0.05); }
+
+        .phase-badge {
+            font-size: .68rem;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .phase-badge.done { background: rgba(32,201,151,0.18); color: #20c997; }
+        .phase-badge.current { background: rgba(255,193,7,0.18); color: #ffc107; }
+        .phase-badge.planned { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.55); }
+
+        .roadmap-card h3 { font-weight: 700; margin-bottom: 6px; }
+        .roadmap-card ul { color: rgba(255,255,255,0.65); font-size: .92rem; margin-bottom: 0; padding-left: 1.2rem; }
+        .roadmap-card ul li { margin-bottom: 4px; }
+
+        /* Rung list */
+        .rung-group { margin-bottom: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0 18px; }
+        .rung-group summary { cursor: pointer; padding: 14px 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .rung-group summary span { color: rgba(255,255,255,0.5); font-size: .85rem; }
+        .rung-list { list-style: none; padding: 0; margin: 0 0 16px; columns: 3 220px; column-gap: 22px; }
+        .rung-list li { break-inside: avoid; padding: 5px 12px; margin-bottom: 6px; font-size: .88rem; color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.04); border-left: 3px solid #20c997; border-radius: 6px; }
+        .rung-n { color: #20c997; font-weight: 700; font-size: .72rem; margin-right: 10px; display: inline-block; min-width: 2.2em; font-variant-numeric: tabular-nums; }
+
+        /* Architecture highlight cards */
+        .arch-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 28px;
+            height: 100%;
+            transition: all .3s ease;
+        }
+
+        .arch-card:hover {
+            border-color: rgba(174,62,201,0.4);
+            transform: translateY(-6px);
+            background: rgba(174,62,201,0.06);
+        }
+
+        .arch-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+        .arch-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+        .arch-desc { color: rgba(255,255,255,0.6); font-size: .9rem; }
+
+        /* Outcome */
+        .outcome-banner {
+            background: linear-gradient(135deg, rgba(155, 44, 31,0.22), rgba(155, 44, 31,0.06));
+            border: 1px solid rgba(155, 44, 31,0.45);
+            border-radius: 22px;
+            padding: 50px;
+        }
+
+        .stat-pill {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            padding: 18px 22px;
+            text-align: center;
+        }
+
+        .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--m-pink); }
+        .stat-label { font-size: .8rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: .05em; }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: .85rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        footer a { color: rgba(255,255,255,0.6); }
+
+        @media (max-width: 576px) {
+            .hero-inner h1 { font-size: 2.1rem; }
+            .roadmap-item { gap: 14px; }
+        }
+        /* ---------- Source & process ---------- */
+        .source-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            padding: 34px;
+            height: 100%;
+        }
+
+        .source-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+        .source-card p { color: rgba(255,255,255,0.65); font-size: .95rem; }
+
+        .role-list { list-style: none; padding-left: 0; margin: 0; }
+        .role-list li {
+            padding: 9px 0 9px 26px;
+            position: relative;
+            color: rgba(255,255,255,0.72);
+            font-size: .95rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .role-list li:last-child { border-bottom: none; }
+        .role-list li::before {
+            content: "\25B8";
+            position: absolute;
+            left: 4px;
+            color: var(--m-violet-2);
+        }
+
+        .btn-source {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--m-violet-1), var(--m-violet-2));
+            border: none;
+            border-radius: 10px;
+            padding: 11px 22px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+            transition: transform .25s ease, filter .25s ease;
+        }
+
+        .btn-source:hover { transform: translateY(-2px); filter: brightness(1.15); color: white; }
+
+        code {
+            background: rgba(255,255,255,0.08);
+            padding: 2px 7px;
+            border-radius: 5px;
+            color: var(--m-violet-2);
+            font-size: .88em;
+        }
+    </style>
+    <style>
+        #hero {
+            background:
+                radial-gradient(circle at 50% 12%, var(--m-glow), transparent 55%),
+                linear-gradient(180deg, #0b0705 0%, #1d0f0a 55%, #0b0705 100%);
+        }
+        body { background-color: #0b0705; }
+        .hero-inner h1 { background: linear-gradient(135deg, #fff, #f3d9a4); -webkit-background-clip: text; background-clip: text; }
+        .hero-cjk { font-size: 1.6rem; letter-spacing: .3em; color: var(--m-violet-2); margin-bottom: 18px; }
+        .lattice {
+            position: absolute; inset: 0; pointer-events: none; opacity: .09;
+            background-image:
+                linear-gradient(rgba(212,162,76,0.9) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212,162,76,0.9) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(circle at 50% 60%, black, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at 50% 60%, black, transparent 70%);
+        }
+        .sheet-frame {
+            border-radius: 20px; overflow: hidden; cursor: zoom-in;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(212,162,76,0.08);
+        }
+        .sheet-frame img { width: 100%; display: block; }
+        .arch-card:hover { border-color: rgba(212,162,76,0.45); background: rgba(212,162,76,0.06); }
+        .note { color: rgba(255,255,255,0.45); font-size: .88rem; }
+        .custom-modal-dark { background: #0b0705; border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">Pengyue Wang / 王鹏越</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../index.html#about">About</a></li>
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="lattice"></div>
+        <div class="hero-inner">
+            <div class="status-pill"><span class="status-dot"></span> Ongoing · 2.0 in progress</div>
+            <h1>Upon the Gilded Palace</h1>
+            <div class="hero-cjk">金鑾殿上</div>
+            <p class="hero-tagline">A sandbox roguelike set in Chang'an in the year 750, five years before the An Lushan Rebellion. The entire game is fully specified and designed by me.</p>
+            <p class="hero-sub">Godot 4.6 and C#. Version 1.1 was finished as a 2D isometric game. I am now moving it to 3D.</p>
+        </div>
+    </section>
+
+    <section class="section-wrap">
+        <div class="container">
+            <div class="section-eyebrow mb-2">The idea</div>
+            <h2 class="display-5 fw-bold mb-4">One person in a city that runs without you</h2>
+            <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
+                The idea is to build a true historical sandbox game where every decision and its consequence is possible,
+                simulating what would happen in the real world. It mimics the behaviours of the people and the environment,
+                recording down how the impact of the player can propagate both in space and in time, until the end of the simulation.
+            </p>
+            <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
+                It follows the idea of a digital society (set in the past) turned into a playable mode,
+                and all actions (which means really every observable action, including those that don't have concurrent responses)
+                are signed and leashed into the logs, so impacts of the player reflect on the world around them in a permanent way, 
+                which is different to some other sandboxes that procedurally generate on the momentary stats or motion of the player.
+            </p>
+            <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
+                The current game follows 1:1 the real Chang'an city in 750AD. The streets, buildings, walls, and palace are in true scales, 
+                which add onto the challenges of rendering pressure. The same applies for population, which hasn't been added yet due to how
+                much pressure it puts on the engine.
+            </p>
+            <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
+                Everyone you pass has a name, a household and a day to get through. You can try
+                anything, but the city pushes back the way the period would. When you die, you
+                start again on day one, and what you did is kept in a Chronicle that carries over.
+            </p>
+            <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
+                The game ships with a small language model that runs on the player's own computer,
+                with no account and no internet. It writes the words: what people say, what an
+                object is, how a life is remembered. It never decides a number.
+            </p>
+        </div>
+    </section>
+
+    <section class="section-wrap pt-0" id="trailer">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Where it is now</div>
+            <h2 class="display-5 fw-bold mb-4">Snapshots of the work in progress</h2>
+            <div class="sheet-frame" data-bs-toggle="modal" data-bs-target="#sheetModal">
+                <img src="../resources/images/gilded-palace-contact-sheet.jpg" alt="Twenty stills from the trailer: the city plan, markets, streets by day and night, rain, snow, a fight and a fire" loading="lazy">
+            </div>
+            <p class="note mt-3 mb-0">
+                One frame from each shot of the 90-second trailer, rendered by the game itself.
+                This is a build in progress, not final art. The trailer itself is not public yet.
+            </p>
+        </div>
+    </section>
+
+    <section class="section-wrap" style="background: rgba(255,255,255,0.015);">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Under the hood</div>
+            <h2 class="display-5 fw-bold mb-5">The hard parts</h2>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">📜</span>
+                        <div class="arch-title">A LLM model built into the game</div>
+                        <div class="arch-desc">The model proposes and the engine decides, which enables the game to feel real with realistic consequences following player actions. A grammar forces every answer into a fixed shape while it is being generated, then the engine clamps the numbers and throws out anything that doesn't belong in 750 (a matchlock pistol gets refused). Answers are cached, so reloading a save gives the same result.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">🧱</span>
+                        <div class="arch-title">Going 3D without touching the engine</div>
+                        <div class="arch-desc">The simulation is plain C# with no engine code in it, and it holds everything that matters: walls, fire, who stands where, and the underlying Godot framework only draws it on screen. There has been a transition from 2D into 3D, which has been enabled by this.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">📏</span>
+                        <div class="arch-title">Scaling up to the real world</div>
+                        <div class="arch-desc">The 2D game counted in tiles. In 3D a tile turned out to be 32 m, so every distance had to be redone in metres. The city stays at its real size, with 110 walled wards, 3,068 shops and 118,163 trees.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">🏯</span>
+                        <div class="arch-title">Generation of assets</div>
+                        <div class="arch-desc">Every building, robe, horse and animation is generated from code, with Blender running in the background for rigging. The same input always gives the same file. Roofs follow Tang building rules and clothing follow the era's style (pipeline by Claude, look decided by me).</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">⏱️</span>
+                        <div class="arch-title">60 fps on a laptop</div>
+                        <div class="arch-desc">The target is 60 fps at 1080p on an 8 GB M2, measured in the worst place: a crowded market at night, lanterns lit, in the rain. Every new feature gets timed on and off. Global illumination, motion vectors and FSR2 don't work on Apple's Metal, so light and motion blur were rebuilt accordingly.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">💀</span>
+                        <div class="arch-title">Keeping the codebase together</div>
+                        <div class="arch-desc">There are more than 230'000 lines of code, with more than 1000 lines of hand-written design requirements to keep in mind. Even with a coding agent the workload still blows over the top.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Progress (smaller updates ommitted)</div>
+            <h2 class="display-5 fw-bold mb-5">Roadmap</h2>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot done"></div><div class="roadmap-line"></div></div>
+                <div class="roadmap-card">
+                    <span class="phase-badge done">0.1.0 · August 2026</span>
+                    <h3>The world</h3>
+                    <ul>
+                        <li>The whole city walkable, with only the area around you fully simulated and the rest kept as numbers</li>
+                        <li>Residents with names, households and day-and-night routines, on a real lunar calendar</li>
+                        <li>The local model bundled with the game, so it works offline from the first launch</li>
+                        <li>English, Traditional and Simplified Chinese; a macOS build</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot done"></div><div class="roadmap-line"></div></div>
+                <div class="roadmap-card">
+                    <span class="phase-badge done">0.1.1 · September 2026</span>
+                    <h3>The role</h3>
+                    <ul>
+                        <li>An ambition you choose, and a Chronicle that judges your life by it</li>
+                        <li>Skills that grow on a curve and rust when left alone</li>
+                        <li>Injury and illness that run over days</li>
+                        <li>Conversations where a lie holds until it's found out, and is then remembered</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot done"></div><div class="roadmap-line"></div></div>
+                <div class="roadmap-card">
+                    <span class="phase-badge done">0.1.2 · October 2026</span>
+                    <h3>Chronicle</h3>
+                    <ul>
+                        <li>Refined the chronicle, keeping copies of the player, the population, and interactions with the environment.</li>
+                        <li>Constructed the gameplay cycles, what happens towards the end ( secret :) ), and how transitions are dictated from one cycle to another.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot current"></div><div class="roadmap-line"></div></div>
+                <div class="roadmap-card current">
+                    <span class="phase-badge current">0.2.0 · In progress</span>
+                    <h3>The city in three dimensions</h3>
+                    <ul>
+                        <li>Done: the city, people (some), clothes, faces and animals in 3D</li>
+                        <li>Done: every action has a windup, a hit and a recovery you can be punished in, decided by the simulation and only shown by the animation</li>
+                        <li>Done: sun and moon at Chang'an's latitude, weather, fire, quality presets, the interface over the 3D view.</li>
+                        <li>Next: a map that is only drawn where you have walked, then sound in 3D</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot planned"></div></div>
+                <div class="roadmap-card">
+                    <span class="phase-badge planned">0.2.1 · Planned</span>
+                    <h3>Population and Interactions</h3>
+                    <ul>
+                        <li>Adding in real population (in the hundred thousands) with rendering pipelines to regulate.</li>
+                        <li>Creating the resource management pipelines needed to regulate all the leashed logs for each character and the player.</li>
+                        <li>A long soak test, old saves checked, every new line translated into the new i18n languages.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot planned"></div></div>
+                <div class="roadmap-card">
+                    <span class="phase-badge planned">0.2.2 · Planned</span>
+                    <h3>Deeper LLM influence</h3>
+                    <ul>
+                        <li>Bounding the LLM (GLM) to the game and integrating its responses to a wider range of actions.</li>
+                        <li>Building the harness that goes with it.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot planned"></div></div>
+                <div class="roadmap-card">
+                    <span class="phase-badge planned">0.3 · Planned</span>
+                    <h3>Playtesting</h3>
+                    <ul>
+                        <li>Greater unit testing and playtesting.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap pt-0">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Real updates</div>
+            <h2 class="fw-bold mb-4">Every rung climbed</h2>
+            <details class="rung-group">
+                <summary><b>Alpha · rungs 0–56</b><span>Grey-boxed sim to alpha · 57 rungs</span></summary>
+                <ul class="rung-list">
+                    <li><span class="rung-n">0</span>Isometric foundation</li>
+                    <li><span class="rung-n">1</span>Collision</li>
+                    <li><span class="rung-n">2</span>Fire and burning</li>
+                    <li><span class="rung-n">3</span>Structural integrity</li>
+                    <li><span class="rung-n">4</span>Gravity and falling</li>
+                    <li><span class="rung-n">5</span>Decay</li>
+                    <li><span class="rung-n">6</span>Fluids and water</li>
+                    <li><span class="rung-n">7</span>Sim extracted, event log</li>
+                    <li><span class="rung-n">8</span>ECS world</li>
+                    <li><span class="rung-n">9</span>Two-clock time, calendar</li>
+                    <li><span class="rung-n">10</span>NPC schedules and needs</li>
+                    <li><span class="rung-n">11</span>Pathfinding</li>
+                    <li><span class="rung-n">12</span>Universal verbs</li>
+                    <li><span class="rung-n">13</span>Witnesses and memory</li>
+                    <li><span class="rung-n">14</span>Theft, witnesses, guards</li>
+                    <li><span class="rung-n">15</span>Rumor spread</li>
+                    <li><span class="rung-n">16</span>Faction reputation</li>
+                    <li><span class="rung-n">17</span>Combat and projectiles</li>
+                    <li><span class="rung-n">18</span>Death and respawn</li>
+                    <li><span class="rung-n">19</span>Saves and slots</li>
+                    <li><span class="rung-n">20</span>Developer portal</li>
+                    <li><span class="rung-n">21</span>Time-of-day lighting</li>
+                    <li><span class="rung-n">22</span>Height and verticality</li>
+                    <li><span class="rung-n">23</span>Curfew and ward gates</li>
+                    <li><span class="rung-n">24</span>Economy and prices</li>
+                    <li><span class="rung-n">25</span>Inventory and containers</li>
+                    <li><span class="rung-n">26</span>World reacts to dress and conduct</li>
+                    <li><span class="rung-n">27</span>Full ward city, era cast</li>
+                    <li><span class="rung-n">28</span>An Lushan variable</li>
+                    <li><span class="rung-n">29</span>One-year run clock</li>
+                    <li><span class="rung-n">30</span>Seasons, weather, festivals</li>
+                    <li><span class="rung-n">31</span>LLM wired to engine</li>
+                    <li><span class="rung-n">32</span>Item flavor and cache</li>
+                    <li><span class="rung-n">33</span>NPC dialogue generation</li>
+                    <li><span class="rung-n">34</span>Death Chronicle</li>
+                    <li><span class="rung-n">35</span>Plains zone</li>
+                    <li><span class="rung-n">36</span>Forest ring</li>
+                    <li><span class="rung-n">37</span>Dynamic rebellion</li>
+                    <li><span class="rung-n">38</span>Opening prophecy</li>
+                    <li><span class="rung-n">39</span>Quest generation</li>
+                    <li><span class="rung-n">40</span>LLM consequence reasoning</li>
+                    <li><span class="rung-n">41</span>Skills and civil-service exam</li>
+                    <li><span class="rung-n">42</span>Social hierarchy, government</li>
+                    <li><span class="rung-n">43</span>District roles and armies</li>
+                    <li><span class="rung-n">44</span>Alarm signal</li>
+                    <li><span class="rung-n">45</span>108 wards and minimap</li>
+                    <li><span class="rung-n">46</span>Echoes across lives</li>
+                    <li><span class="rung-n">47</span>Roof fade and occlusion</li>
+                    <li><span class="rung-n">48</span>Miniature figures</li>
+                    <li><span class="rung-n">49</span>Action animations</li>
+                    <li><span class="rung-n">50</span>Audio score</li>
+                    <li><span class="rung-n">51</span>Art pass</li>
+                    <li><span class="rung-n">52</span>Full UI suite</li>
+                    <li><span class="rung-n">53</span>English and Chinese UI</li>
+                    <li><span class="rung-n">54</span>Balance simulation</li>
+                    <li><span class="rung-n">55</span>Off-screen sim and performance</li>
+                    <li><span class="rung-n">56</span>Alpha packaging</li>
+                </ul>
+            </details>
+            <details class="rung-group">
+                <summary><b>Production · rungs 57–112</b><span>The whole city, people and 1.0 · 65 rungs</span></summary>
+                <ul class="rung-list">
+                    <li><span class="rung-n">57</span>Procedural Chang'an</li>
+                    <li><span class="rung-n">58</span>Ward streaming</li>
+                    <li><span class="rung-n">58b</span>City view in iso</li>
+                    <li><span class="rung-n">58c</span>Game boots on the city</li>
+                    <li><span class="rung-n">59</span>Buildings and interiors</li>
+                    <li><span class="rung-n">60</span>The two markets</li>
+                    <li><span class="rung-n">61</span>Imperial and Palace cities</li>
+                    <li><span class="rung-n">62</span>Outer zones at full scale</li>
+                    <li><span class="rung-n">63</span>Full cast and crowd</li>
+                    <li><span class="rung-n">64</span>Identity and names</li>
+                    <li><span class="rung-n">65</span>Households and families</li>
+                    <li><span class="rung-n">66</span>NPC biographies</li>
+                    <li><span class="rung-n">67</span>Social graph</li>
+                    <li><span class="rung-n">68</span>Day and night schedules</li>
+                    <li><span class="rung-n">69</span>Animals and livestock</li>
+                    <li><span class="rung-n">70</span>Player survival</li>
+                    <li><span class="rung-n">71</span>Control scheme</li>
+                    <li><span class="rung-n">72</span>Verb interaction UI</li>
+                    <li><span class="rung-n">73</span>Inventory and crafting</li>
+                    <li><span class="rung-n">74</span>Menus and GUI</li>
+                    <li><span class="rung-n">75</span>Onboarding and tutorial</li>
+                    <li><span class="rung-n">76</span>Character creation</li>
+                    <li><span class="rung-n">77</span>Eight-way facing</li>
+                    <li><span class="rung-n">78</span>Pose state machine</li>
+                    <li><span class="rung-n">79</span>Body language</li>
+                    <li><span class="rung-n">80</span>Crowd motion</li>
+                    <li><span class="rung-n">81</span>Asset-baking pipeline</li>
+                    <li><span class="rung-n">82</span>Character sprite sheets</li>
+                    <li><span class="rung-n">83</span>Terrain art</li>
+                    <li><span class="rung-n">84</span>Building art</li>
+                    <li><span class="rung-n">84b</span>Tang architecture rework</li>
+                    <li><span class="rung-n">84c</span>Multi-story interiors</li>
+                    <li><span class="rung-n">84d</span>Ward subdivision</li>
+                    <li><span class="rung-n">84e</span>Ward plot grid</li>
+                    <li><span class="rung-n">85</span>Lighting and weather VFX</li>
+                    <li><span class="rung-n">85b</span>Normal-mapped sprites</li>
+                    <li><span class="rung-n">86</span>Portraits and faces</li>
+                    <li><span class="rung-n">87</span>UI skin and icons</li>
+                    <li><span class="rung-n">88</span>Art coherence pass</li>
+                    <li><span class="rung-n">89</span>Real LLM backend</li>
+                    <li><span class="rung-n">90</span>Bios and households at scale</li>
+                    <li><span class="rung-n">91</span>Living dialogue</li>
+                    <li><span class="rung-n">92</span>Quests at scale</li>
+                    <li><span class="rung-n">93</span>Emergent events</li>
+                    <li><span class="rung-n">94</span>Chronicle in full</li>
+                    <li><span class="rung-n">95</span>Government and court</li>
+                    <li><span class="rung-n">96</span>Social classes, the unfree</li>
+                    <li><span class="rung-n">97</span>Law, watch, armies</li>
+                    <li><span class="rung-n">98</span>Full economy</li>
+                    <li><span class="rung-n">99</span>Religion and clergy</li>
+                    <li><span class="rung-n">100</span>Lunar calendar, eight festivals</li>
+                    <li><span class="rung-n">100b</span>Festival city</li>
+                    <li><span class="rung-n">101</span>Full rebellion</li>
+                    <li><span class="rung-n">102</span>Leisure and arts</li>
+                    <li><span class="rung-n">103</span>Screenshot harness</li>
+                    <li><span class="rung-n">104</span>Automated playtest bot</li>
+                    <li><span class="rung-n">105</span>Sim performance pass</li>
+                    <li><span class="rung-n">105b</span>Draw-cost pass</li>
+                    <li><span class="rung-n">106</span>Save robustness, soak</li>
+                    <li><span class="rung-n">107</span>Audio in full</li>
+                    <li><span class="rung-n">108</span>Balance at scale</li>
+                    <li><span class="rung-n">109</span>Accessibility and options</li>
+                    <li><span class="rung-n">110</span>Localization complete</li>
+                    <li><span class="rung-n">111</span>Release installers</li>
+                    <li><span class="rung-n">112</span>1.0 release candidate</li>
+                </ul>
+            </details>
+            <details class="rung-group">
+                <summary><b>The role · rungs 113–132</b><span>Playing a life, not a character · 20 rungs</span></summary>
+                <ul class="rung-list">
+                    <li><span class="rung-n">113</span>Player ambition</li>
+                    <li><span class="rung-n">114</span>Practice model</li>
+                    <li><span class="rung-n">115</span>Marks practice leaves</li>
+                    <li><span class="rung-n">116</span>Medicine and illness</li>
+                    <li><span class="rung-n">117</span>Recognition and notoriety</li>
+                    <li><span class="rung-n">118</span>Conversation scene</li>
+                    <li><span class="rung-n">119</span>Secrets and blackmail</li>
+                    <li><span class="rung-n">120</span>Branching quests</li>
+                    <li><span class="rung-n">121</span>Companions</li>
+                    <li><span class="rung-n">122</span>Mentorship</li>
+                    <li><span class="rung-n">123</span>Courtship and marriage</li>
+                    <li><span class="rung-n">124</span>Enemies who act</li>
+                    <li><span class="rung-n">125</span>Armour, posture, reach</li>
+                    <li><span class="rung-n">126</span>Morale and the watch</li>
+                    <li><span class="rung-n">127</span>A place of your own</li>
+                    <li><span class="rung-n">128</span>Discovery</li>
+                    <li><span class="rung-n">129</span>Hunted and exiled</li>
+                    <li><span class="rung-n">130</span>Consequence feed</li>
+                    <li><span class="rung-n">131</span>Chronicle answers the ambition</li>
+                    <li><span class="rung-n">132</span>v0.3 pass</li>
+                </ul>
+            </details>
+            <details class="rung-group" open>
+                <summary><b>The eye · rungs 133–159</b><span>The city in three dimensions · 44 rungs</span></summary>
+                <ul class="rung-list">
+                    <li><span class="rung-n">133</span>2D to 3D</li>
+                    <li><span class="rung-n">134</span>The metre measured</li>
+                    <li><span class="rung-n">135</span>Sky from real sun and moon</li>
+                    <li><span class="rung-n">136</span>Frame budget</li>
+                    <li><span class="rung-n">137</span>Procedural geometry</li>
+                    <li><span class="rung-n">138</span>Blender bridge</li>
+                    <li><span class="rung-n">139</span>Materials</li>
+                    <li><span class="rung-n">140</span>Timber-frame architecture</li>
+                    <li><span class="rung-n">140b</span>Towers and period brick</li>
+                    <li><span class="rung-n">140c</span>Halls at true size</li>
+                    <li><span class="rung-n">141</span>Streets, water, moat</li>
+                    <li><span class="rung-n">142</span>Trees and vegetation</li>
+                    <li><span class="rung-n">143</span>Interiors</li>
+                    <li><span class="rung-n">143b</span>Markets and props</li>
+                    <li><span class="rung-n">144</span>Parametric humans</li>
+                    <li><span class="rung-n">145</span>Garments and rank</li>
+                    <li><span class="rung-n">146</span>Walk cycles</li>
+                    <li><span class="rung-n">146r</span>Buildings toward realism</li>
+                    <li><span class="rung-n">146s</span>Weathered materials</li>
+                    <li><span class="rung-n">146t</span>Better proportions, cloth</li>
+                    <li><span class="rung-n">146u</span>Gait classes</li>
+                    <li><span class="rung-n">147</span>Crowds beyond the ring</li>
+                    <li><span class="rung-n">148</span>Action windup and recovery</li>
+                    <li><span class="rung-n">149</span>Parry rules</li>
+                    <li><span class="rung-n">149b</span>Weapons on the body</li>
+                    <li><span class="rung-n">149c</span>Hit effects</li>
+                    <li><span class="rung-n">150</span>Contextual verbs</li>
+                    <li><span class="rung-n">150b</span>Shops that shut</li>
+                    <li><span class="rung-n">150c</span>Things in the world</li>
+                    <li><span class="rung-n">150d</span>Horses and mounting</li>
+                    <li><span class="rung-n">150e</span>Barred gates</li>
+                    <li><span class="rung-n">150f</span>Litters and bearers</li>
+                    <li><span class="rung-n">150g</span>Sim metre</li>
+                    <li><span class="rung-n">151</span>Action camera</li>
+                    <li><span class="rung-n">152</span>Lantern light</li>
+                    <li><span class="rung-n">153</span>Weather and mist</li>
+                    <li><span class="rung-n">154</span>Bloom and grade</li>
+                    <li><span class="rung-n">155</span>Fire made visible</li>
+                    <li><span class="rung-n">156</span>Faces</li>
+                    <li><span class="rung-n">157</span>Quality presets</li>
+                    <li><span class="rung-n">158</span>Visual goldens</li>
+                    <li><span class="rung-n">158b</span>Trailer machinery</li>
+                    <li><span class="rung-n">158c</span>Trailer filmed</li>
+                    <li><span class="rung-n">159</span>Interface over 3D</li>
+                </ul>
+            </details>
+        </div>
+    </section>
+
+    <section class="section-wrap" style="background: rgba(255,255,255,0.015);">
+        <div class="container">
+            <div class="outcome-banner">
+                <div class="section-eyebrow mb-2">In numbers</div>
+                <h2 class="fw-bold mb-4">Where it stands</h2>
+                <div class="row g-3">
+                    <div class="col-6 col-md-3"><div class="stat-pill"><div class="stat-num">100 km <sup>2</sup></div><div class="stat-label">Walled wards</div></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-pill"><div class="stat-num">230k</div><div class="stat-label">Lines of code</div></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-pill"><div class="stat-num">51k</div><div class="stat-label">Test checks</div></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-pill"><div class="stat-num">1000</div><div class="stat-label">Lines of design</div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Source &amp; process</div>
+            <h2 class="display-5 fw-bold mb-4">How this is being built</h2>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="source-card">
+                        <h3>&lt;/&gt; The README</h3>
+                        <p>
+                            The game's code stays private while it's in development. Only its README is
+                            in this site's repository. It dates from the start of the project and
+                            describes the first piece that was built: the offline generation pipeline.
+                        </p>
+                        <a href="https://github.com/WpyGG4125/WpyGG4125.github.io/tree/main/source/upon-the-gilded-palace" class="btn-source" target="_blank" rel="noopener">Read the README on GitHub →</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="source-card">
+                        <h3>Designed and audited by me, written by Claude</h3>
+                        <p>
+                            The work goes in small steps. I set what each step should do and how it
+                            should look, Claude builds it, and nothing counts as done until I've checked it.
+                        </p>
+                        <ul class="role-list">
+                            <li>I wrote the design: the setting, the rules, what the player can change and how hard the city resists.</li>
+                            <li>I make every call on look and feel: the camera, the palette, how a fight should read, what goes in the trailer.</li>
+                            <li>I audit every step: the screenshots, the measured frame cost, the test results. Steps that don't hold up go back.</li>
+                            <li>The code, the tests and the asset pipeline are done by Claude.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <a href="../projects.html">← Back to all projects</a>
+        <div class="mt-2">&copy; <span id="year"></span> Pengyue Wang.</div>
+    </footer>
+
+    <div class="modal fade" id="sheetModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content custom-modal-dark">
+                <div class="modal-header">
+                    <h5 class="modal-title text-white">Trailer stills</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-2 text-center">
+                    <img src="../resources/images/gilded-palace-contact-sheet.jpg" class="img-fluid rounded" alt="Trailer stills, enlarged">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

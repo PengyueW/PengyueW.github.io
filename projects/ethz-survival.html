@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETHZ Survival — Pengyue Wang</title>
+    <meta name="description" content="A browser roguelite set at ETH Zürich: generated buildings of 50 to 150 rooms, four modes, and not a single image or audio file.">
+    <link href="../bootstrap.min.css" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico?">
+    <script src="../bootstrap.bundle.min.js"></script>
+    <style>
+        :root {
+            --m-violet-1: #1f407a;
+            --m-violet-2: #4fa3e0;
+            --m-pink: #8fd14f;
+            --m-glow: rgba(79, 163, 224, 0.30);
+        }
+
+        body {
+            background-color: #07060c;
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .navbar {
+            font-family: "Cabin Sketch", cursive;
+            z-index: 1000;
+            background: rgba(7, 6, 12, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-brand, .nav-link { padding: 10px 15px !important; }
+
+        /* ---------- Hero ---------- */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 140px 20px 100px;
+            background:
+                radial-gradient(circle at 50% 12%, var(--m-glow), transparent 50%),
+                linear-gradient(180deg, #07060c 0%, #140d22 55%, #07060c 100%);
+        }
+
+        .eq-bars {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 240px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 6px;
+            opacity: 0.35;
+            mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9));
+            -webkit-mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9));
+            pointer-events: none;
+        }
+
+        .eq-bar {
+            width: 8px;
+            border-radius: 4px 4px 0 0;
+            background: linear-gradient(180deg, var(--m-pink), var(--m-violet-2), var(--m-violet-1));
+            animation: eq 1.6s ease-in-out infinite;
+        }
+
+        @keyframes eq {
+            0%, 100% { transform: scaleY(0.25); }
+            50% { transform: scaleY(1); }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 760px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.4);
+            color: #ffc107;
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: .8rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 26px;
+        }
+
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #ffc107;
+            animation: pulse 1.4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,193,7,0.5); }
+            50% { opacity: .6; box-shadow: 0 0 0 6px rgba(255,193,7,0); }
+        }
+
+        .hero-inner h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #fff, #e3c9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-tagline {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 8px;
+        }
+
+        .hero-sub {
+            color: rgba(255,255,255,0.5);
+            font-size: .95rem;
+        }
+
+        /* ---------- Sections ---------- */
+        .section-wrap { padding: 100px 0; }
+
+        .section-eyebrow {
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            font-size: .8rem;
+            color: var(--m-violet-2);
+            font-weight: 600;
+        }
+
+        /* Roadmap */
+        .roadmap-item {
+            display: flex;
+            gap: 22px;
+            position: relative;
+            padding-bottom: 46px;
+        }
+
+        .roadmap-item:last-child { padding-bottom: 0; }
+
+        .roadmap-rail {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 auto;
+        }
+
+        .roadmap-dot {
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 4px;
+            border: 3px solid #07060c;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.15);
+        }
+
+        .roadmap-dot.done { background: #20c997; box-shadow: 0 0 0 2px #20c997; }
+        .roadmap-dot.current { background: #ffc107; box-shadow: 0 0 0 2px #ffc107; animation: pulse 1.4s ease-in-out infinite; }
+        .roadmap-dot.planned { background: transparent; box-shadow: 0 0 0 2px rgba(255,255,255,0.25); }
+
+        .roadmap-line {
+            flex: 1;
+            width: 2px;
+            background: rgba(255,255,255,0.12);
+            margin-top: 6px;
+        }
+
+        .roadmap-item:last-child .roadmap-line { display: none; }
+
+        .roadmap-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 24px 28px;
+            flex: 1;
+        }
+
+        .roadmap-card.current { border-color: rgba(255,193,7,0.4); background: rgba(255,193,7,0.05); }
+
+        .phase-badge {
+            font-size: .68rem;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .phase-badge.done { background: rgba(32,201,151,0.18); color: #20c997; }
+        .phase-badge.current { background: rgba(255,193,7,0.18); color: #ffc107; }
+        .phase-badge.planned { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.55); }
+
+        .roadmap-card h3 { font-weight: 700; margin-bottom: 6px; }
+        .roadmap-card ul { color: rgba(255,255,255,0.65); font-size: .92rem; margin-bottom: 0; padding-left: 1.2rem; }
+        .roadmap-card ul li { margin-bottom: 4px; }
+
+        /* Architecture highlight cards */
+        .arch-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 28px;
+            height: 100%;
+            transition: all .3s ease;
+        }
+
+        .arch-card:hover {
+            border-color: rgba(174,62,201,0.4);
+            transform: translateY(-6px);
+            background: rgba(174,62,201,0.06);
+        }
+
+        .arch-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+        .arch-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+        .arch-desc { color: rgba(255,255,255,0.6); font-size: .9rem; }
+
+        /* Outcome */
+        .outcome-banner {
+            background: linear-gradient(135deg, rgba(31, 64, 122,0.22), rgba(31, 64, 122,0.06));
+            border: 1px solid rgba(31, 64, 122,0.45);
+            border-radius: 22px;
+            padding: 50px;
+        }
+
+        .stat-pill {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            padding: 18px 22px;
+            text-align: center;
+        }
+
+        .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--m-pink); }
+        .stat-label { font-size: .8rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: .05em; }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: .85rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        footer a { color: rgba(255,255,255,0.6); }
+
+        @media (max-width: 576px) {
+            .hero-inner h1 { font-size: 2.1rem; }
+            .roadmap-item { gap: 14px; }
+        }
+        /* ---------- Source & process ---------- */
+        .source-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            padding: 34px;
+            height: 100%;
+        }
+
+        .source-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+        .source-card p { color: rgba(255,255,255,0.65); font-size: .95rem; }
+
+        .role-list { list-style: none; padding-left: 0; margin: 0; }
+        .role-list li {
+            padding: 9px 0 9px 26px;
+            position: relative;
+            color: rgba(255,255,255,0.72);
+            font-size: .95rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .role-list li:last-child { border-bottom: none; }
+        .role-list li::before {
+            content: "\25B8";
+            position: absolute;
+            left: 4px;
+            color: var(--m-violet-2);
+        }
+
+        .btn-source {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--m-violet-1), var(--m-violet-2));
+            border: none;
+            border-radius: 10px;
+            padding: 11px 22px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+            transition: transform .25s ease, filter .25s ease;
+        }
+
+        .btn-source:hover { transform: translateY(-2px); filter: brightness(1.15); color: white; }
+
+        code {
+            background: rgba(255,255,255,0.08);
+            padding: 2px 7px;
+            border-radius: 5px;
+            color: var(--m-violet-2);
+            font-size: .88em;
+        }
+    </style>
+    <style>
+        body { background-color: #060a12; }
+        #hero {
+            background:
+                radial-gradient(circle at 50% 12%, var(--m-glow), transparent 55%),
+                linear-gradient(180deg, #060a12 0%, #0c1830 55%, #060a12 100%);
+        }
+        .hero-inner h1 { background: linear-gradient(135deg, #fff, #cfe6ff); -webkit-background-clip: text; background-clip: text; }
+        .pixels {
+            position: absolute; inset: 0; pointer-events: none; opacity: .12;
+            background-image:
+                linear-gradient(rgba(79,163,224,0.9) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(79,163,224,0.9) 2px, transparent 2px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(circle at 50% 70%, black, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at 50% 70%, black, transparent 70%);
+        }
+        .btn-main {
+            display: inline-block; margin-top: 26px;
+            background: linear-gradient(135deg, var(--m-violet-1), var(--m-violet-2));
+            border-radius: 10px; padding: 12px 26px; color: white; text-decoration: none; font-weight: 600;
+            transition: transform .25s ease, filter .25s ease;
+        }
+        .btn-main:hover { transform: translateY(-2px); filter: brightness(1.15); color: white; }
+        .video-frame {
+            border-radius: 20px; overflow: hidden; background: black;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(79,163,224,0.1);
+        }
+        .video-frame video { width: 100%; display: block; }
+        .arch-card:hover { border-color: rgba(79,163,224,0.45); background: rgba(79,163,224,0.06); }
+        .note { color: rgba(255,255,255,0.45); font-size: .88rem; }
+        .gallery-item {
+            overflow: hidden; border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02);
+            transition: border-color .3s ease, box-shadow .3s ease;
+        }
+        .gallery-item:hover { border-color: rgba(79,163,224,0.45); box-shadow: 0 12px 30px rgba(79,163,224,0.15); }
+        .gallery-img {
+            width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; cursor: zoom-in;
+            image-rendering: pixelated; transition: transform .4s ease;
+        }
+        .gallery-img:hover { transform: scale(1.03); }
+        .gallery-caption { padding: 12px 16px; color: rgba(255,255,255,0.65); font-size: .9rem; }
+        .custom-modal-dark { background: #060a12; border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">Pengyue Wang / 王鹏越</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../index.html#about">About</a></li>
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="pixels"></div>
+        <div class="hero-inner">
+            <div class="status-pill"><span class="status-dot"></span> In development</div>
+            <h1>ETHZ Survival</h1>
+            <p class="hero-tagline">A browser roguelite set at ETH Zürich. Your pens, exam papers and debugging ducks fight on their own. You decide where to go, what to carry and when to get out.</p>
+            <p class="hero-sub">Plain JavaScript, no build step, no libraries. Every sprite, letter, and music is made in the browser.</p>
+            <a href="#trailer" class="btn-main">▶ Watch the trailer</a>
+        </div>
+    </section>
+
+    <section class="section-wrap">
+        <div class="container">
+            <div class="section-eyebrow mb-2">The idea</div>
+            <h2 class="display-5 fw-bold mb-4">Deterministic randomness & OOP in action</h2>
+            <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
+                Each semester is a freshly generated building of 50 to 150 rooms. Doors open by hand
+                and take time, stress is the clock, and healing is rare. Whatever you carry out is
+                yours for the next run. Die, and it's gone.
+            </p>
+            <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
+                There are four modes: an endless Adventure, a tower of six semesters, the harder Master
+                semesters, and a Hackathon where four teams of three share a map of 300 to 400 rooms.
+            </p>
+            <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
+                On the technical side, bot algorithms are developed that enable the computer to play like a human player
+                under the restricted set of actions and rewards. Opens up possibilities of integrating
+                Reinforcement Learning in their behaviours and creating a much more realistic interaction by the bots
+                with real players.
+            </p>
+            <p class="lead" style="color: rgba(255,255,255,0.75); max-width: 760px;">
+                The game also explores with an overarching Object Oriented Programming structure, where there is one boilerplate foundation
+                and everything in each of the modes stems from its code, overloading the methods and sprites, while keeping the core
+                mechanisms intact. This offers an unlimited variety of development opportunities.
+            </p>
+        </div>
+    </section>
+
+    <section class="section-wrap pt-0" id="trailer">
+        <div class="container">
+            <div class="section-eyebrow mb-2">The trailer</div>
+            <h2 class="display-5 fw-bold mb-4">Sneak Peek</h2>
+            <div class="video-frame">
+                <video controls preload="metadata" playsinline poster="ethz-survival/poster.jpg">
+                    <source src="ethz-survival/ethz-survival-promo.mp4" type="video/mp4">
+                    Your browser can't play this video. <a href="ethz-survival/ethz-survival-promo.mp4">Download it instead.</a>
+                </video>
+            </div>
+            <p class="note mt-3 mb-0">
+                All footage is captured from the game running in a browser, and the music is the
+                game's own.
+            </p>
+        </div>
+    </section>
+
+    <section class="section-wrap" style="background: rgba(255,255,255,0.015);">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Under the hood</div>
+            <h2 class="display-5 fw-bold mb-5">The (boring) technical parts</h2>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">🎨</span>
+                        <div class="arch-title">No PNGs, no MP3s, no emoji, no system fonts</div>
+                        <div class="arch-desc">Sprites are drawn from small character grids in code, floors and walls are procedural, the pixel font is built in, and the music is synthesised from note data in the browser (music by Claude).</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">🗺️</span>
+                        <div class="arch-title">BFS level generator</div>
+                        <div class="arch-desc">Levels have branches, loops, locked doors and keys, hidden rooms and raised platforms. Tests run the generator over thousands of seeds and check that every map can actually be finished.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">🧩</span>
+                        <div class="arch-title">Interactive Puzzles</div>
+                        <div class="arch-desc">57 puzzle types from the database at random, and each needs a decision that can be wrong.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">🎭</span>
+                        <div class="arch-title">One engine with many themes</div>
+                        <div class="arch-desc">There is one base engine that acts as a boilerplate, and themes are built on top of it. A theme is a data file, with JSON and sprites. Themes can rename and redraw things and enables a much simpler and diverse game development procedure.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">🔁</span>
+                        <div class="arch-title">The same game on every screen</div>
+                        <div class="arch-desc">Online matches run in lockstep. The server sends everyone's input in 100 ms turns, every browser runs the same simulation, and a checksum every ten turns shows who has drifted. </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="arch-card">
+                        <span class="arch-icon">🛡️</span>
+                        <div class="arch-title">Cheating, when the game is in your browser</div>
+                        <div class="arch-desc">After loading, the engine is locked and fingerprinted, and a watchdog keeps checking it. Saves are signed. Runs with impossible states, like moving too fast or items from nowhere, are voided and pay nothing. Every input and trust boundary is listed in a written audit (done by Claude).</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap pb-2">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Screenshots</div>
+            <h2 class="display-5 fw-bold mb-4">On campus</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-12"><div class="gallery-item">
+                    <img src="../resources/images/ethz-intro.jpg" alt="The opening: Polyterrasse at 07:58" class="gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                    <div class="gallery-caption">Polyterrasse, 07:58. First lecture in two minutes.</div>
+                </div></div>
+                <div class="col-md-6 col-12"><div class="gallery-item">
+                    <img src="../resources/images/ethz-adventure.jpg" alt="Adventure in the main building" class="gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                    <div class="gallery-caption">Adventure, in the main building</div>
+                </div></div>
+                <div class="col-md-6 col-12"><div class="gallery-item">
+                    <img src="../resources/images/ethz-puzzle.jpg" alt="A sequence puzzle in the computer labs" class="gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                    <div class="gallery-caption">A sequence exercise. Walk to your answer and press E.</div>
+                </div></div>
+                <div class="col-md-6 col-12"><div class="gallery-item">
+                    <img src="../resources/images/ethz-tower.jpg" alt="A fight in Bloodshot Tower" class="gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                    <div class="gallery-caption">Bloodshot Tower, with two AI teammates</div>
+                </div></div>
+                <div class="col-md-6 col-12"><div class="gallery-item">
+                    <img src="../resources/images/ethz-master.jpg" alt="A midterm room in the Master semesters" class="gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                    <div class="gallery-caption">Master semesters: two examiners per midterm</div>
+                </div></div>
+                <div class="col-md-6 col-12"><div class="gallery-item">
+                    <img src="../resources/images/ethz-hackathon.jpg" alt="Hackathon with the team scoreboard" class="gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                    <div class="gallery-caption">Hackathon: four teams, one map</div>
+                </div></div>
+                <div class="col-md-6 col-12"><div class="gallery-item">
+                    <img src="../resources/images/ethz-trivia.jpg" alt="A trivia question in the middle of a Hackathon fight" class="gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                    <div class="gallery-caption">ETH trivia, mid-fight</div>
+                </div></div>
+                <div class="col-md-6 col-12"><div class="gallery-item">
+                    <img src="../resources/images/ethz-hub.jpg" alt="The hub between runs: your WG room" class="gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                    <div class="gallery-caption">Your WG room, between runs</div>
+                </div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Progress</div>
+            <h2 class="display-5 fw-bold mb-5">Roadmap</h2>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot done"></div><div class="roadmap-line"></div></div>
+                <div class="roadmap-card">
+                    <span class="phase-badge done">Late October 2026 · Complete</span>
+                    <h3>From arena to dungeon</h3>
+                    <ul>
+                        <li>Started as a survivor game in one arena with timed waves</li>
+                        <li>Turned into a dungeon roguelite with random room generation and solvability checks that comes with it.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot done"></div><div class="roadmap-line"></div></div>
+                <div class="roadmap-card">
+                    <span class="phase-badge done">Early November · Complete</span>
+                    <h3>Modes and Boilerplate engine</h3>
+                    <ul>
+                        <li>Structural development to turn the prototype engine into a fixed foundation and change themes to branch off it, creating the different themes.</li>
+                        <li>The engine split from the content, manual doors, stamina, inventory and extraction</li>
+                        <li>Bloodshot Tower, Hackathon with AI players, puzzles, crafting, shops, chat, a player marketplace</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot done"></div><div class="roadmap-line"></div></div>
+                <div class="roadmap-card">
+                    <span class="phase-badge done">Mid November · Complete</span>
+                    <h3>Aesthetics and Safety</h3>
+                    <ul>
+                        <li>Logo, homepage, cutscenes, particles, music and sound effects</li>
+                        <li>Phone and tablet layout with touch controls, furnished rooms, an in-game wiki</li>
+                        <li>The security audit and the anti-cheat</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-item">
+                <div class="roadmap-rail"><div class="roadmap-dot current"></div></div>
+                <div class="roadmap-card current">
+                    <span class="phase-badge current">Now · In progress</span>
+                    <h3>Playtesting and online play</h3>
+                    <ul>
+                        <li>Playtesting with people, not just bots</li>
+                        <li>The in-browser screens for online matches. The server side already runs them.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap" style="background: rgba(255,255,255,0.015);">
+        <div class="container">
+            <div class="outcome-banner">
+                <div class="section-eyebrow mb-2">In numbers</div>
+                <h2 class="fw-bold mb-4">Where it stands</h2>
+                <div class="row g-3">
+                    <div class="col-6 col-md-3"><div class="stat-pill"><div class="stat-num">4</div><div class="stat-label">Modes</div></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-pill"><div class="stat-num">57</div><div class="stat-label">Puzzle types</div></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-pill"><div class="stat-num">3</div><div class="stat-label">Themes</div></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-pill"><div class="stat-num">1</div><div class="stat-label">Engine that runs it all</div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Source &amp; process</div>
+            <h2 class="display-5 fw-bold mb-4">How this is being built</h2>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="source-card">
+                        <h3>&lt;/&gt; The README</h3>
+                        <p>
+                            The code stays private while the game is in development. Its README is in this
+                            site's repository: modes, controls, what's in a run, the online server, mods and
+                            the anti-cheat. The design documents it links to are not included.
+                        </p>
+                        <a href="https://github.com/WpyGG4125/WpyGG4125.github.io/tree/main/source/ethz-survival" class="btn-source" target="_blank" rel="noopener">Read the README on GitHub →</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="source-card">
+                        <h3>Designed and audited by me, supported by Claude</h3>
+                        <p>
+                            The game grew milestone by milestone. I wrote each milestone's goal, Claude
+                            supported the build, and I played it before moving on.
+                        </p>
+                        <ul class="role-list">
+                            <li>I designed the game: the modes, the frontend, the playstyles, the room generation algorithms, the aesthetics, the mechanisms, what you keep and what you lose, and how puzzles must work.</li>
+                            <li>I decided how it looks and sounds, </li>
+                            <li>I designed the boilerplate engine, how it runs, what belongs in it and what doesn't.</li>
+                            <li>I audited each milestone by playing it and reading the balance reports, and sent back what felt wrong.</li>
+                            <li>The coding of the engine, the backend server, the tests, and the balance tool is done by Claude.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <a href="../projects.html">← Back to all projects</a>
+        <div class="mt-2">&copy; <span id="year"></span> Pengyue Wang. Project not affiliated with ETH Zürich.</div>
+    </footer>
+
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content custom-modal-dark">
+                <div class="modal-header">
+                    <h5 class="modal-title text-white" id="galleryModalLabel">Screenshot</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-2 text-center">
+                    <img src="" id="modalTargetImage" class="img-fluid rounded shadow" alt="Enlarged screenshot" style="image-rendering: pixelated;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const galleryModal = document.getElementById('galleryModal');
+        galleryModal.addEventListener('show.bs.modal', function (event) {
+            const img = event.relatedTarget;
+            galleryModal.querySelector('#modalTargetImage').src = img.getAttribute('src');
+            galleryModal.querySelector('#galleryModalLabel').textContent = img.getAttribute('alt') || 'Screenshot';
+        });
+    </script>
+</body>
+</html>

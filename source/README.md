@@ -10,6 +10,8 @@ The complete source for every project shown on
 | **Composer-Conditioned Music Generation** | A decoder-only transformer trained from scratch on 68 classical composers, conditioned on composer, era and music theory. PyTorch. | [`music-ml/`](music-ml) | [Page](https://wpygg4125.github.io/projects/music-ml.html) |
 | **华夏五千年 · Historical Territories Timeline Map** | A zero-dependency static map of 137 Chinese and neighbouring polities across a timeline from 8000 BCE to today. Vanilla HTML/CSS/JS. | [`china-map/`](china-map) | [Page](https://wpygg4125.github.io/projects/china-map.html) · [Live](https://wpygg4125.github.io/projects/china-map/index.html) |
 | **Markdown Peek** | A Quick Look extension for macOS: press Space on a `.md` file to see it rendered, and edit it in place. Swift, Apple frameworks only, with its own Markdown renderer. | [`markdown-preview/`](markdown-preview) | [Page](https://wpygg4125.github.io/projects/markdown-preview.html) |
+| **Upon the Gilded Palace** | A sandbox roguelike in Tang-dynasty Chang'an with offline local-model generation, moving from 2D to 3D. Godot 4.6, C#. **README only** while in development. | [`upon-the-gilded-palace/`](upon-the-gilded-palace) | [Page](https://wpygg4125.github.io/projects/upon-the-gilded-palace.html) |
+| **ETHZ Survival** | A browser roguelite set at ETH Zürich, with procedural art and sound and optional online play. Vanilla JS, Node server. **README only** while in development. | [`ethz-survival/`](ethz-survival) | [Page](https://wpygg4125.github.io/projects/ethz-survival.html) |
 
 Wind Rider, a game I'm building with five teammates, isn't in this folder: its code lives in
 [the team's repository](https://github.com/Nengeldir/ItWorksOnMyMachine), and its page is
