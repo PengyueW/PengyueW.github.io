@@ -430,14 +430,14 @@
 
     <section class="section-wrap" style="background: rgba(255,255,255,0.015);">
         <div class="container">
-            <div class="section-eyebrow mb-2">Under the hood</div>
-            <h2 class="display-5 fw-bold mb-5">The hard parts</h2>
+            <div class="section-eyebrow mb-2">Technicalities under the hood</div>
+            <h2 class="display-5 fw-bold mb-5">Difficulties and Points of Innovation</h2>
             <div class="row g-4">
                 <div class="col-md-4 col-sm-6">
                     <div class="arch-card">
                         <span class="arch-icon">📜</span>
-                        <div class="arch-title">A LLM model built into the game</div>
-                        <div class="arch-desc">The model proposes and the engine decides, which enables the game to feel real with realistic consequences following player actions. A grammar forces every answer into a fixed shape while it is being generated, then the engine clamps the numbers and throws out anything that doesn't belong in 750 (a matchlock pistol gets refused). Answers are cached, so reloading a save gives the same result.</div>
+                        <div class="arch-title">Building a local LLM model into the game</div>
+                        <div class="arch-desc">The LLM model proposes and the engine decides, which enables the game to feel real with realistic consequences following player actions. A grammar forces every answer into a fixed shape while it is being generated, then the engine clamps the numbers and throws out anything that doesn't belong in 750 (a matchlock pistol gets refused). Answers are cached, so reloading a save gives the same result.</div>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6">
@@ -464,14 +464,14 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="arch-card">
                         <span class="arch-icon">⏱️</span>
-                        <div class="arch-title">60 fps on a laptop</div>
-                        <div class="arch-desc">The target is 60 fps at 1080p on an 8 GB M2, measured in the worst place: a crowded market at night, lanterns lit, in the rain. Every new feature gets timed on and off. Global illumination, motion vectors and FSR2 don't work on Apple's Metal, so light and motion blur were rebuilt accordingly.</div>
+                        <div class="arch-title">Running 60 fps on a laptop</div>
+                        <div class="arch-desc">The target is 60 fps at 1080p on an 8 GB M2, measured in the worst place, such as a crowded market at night, lanterns lit, in the rain. Every new feature gets timed on and off. Global illumination, motion vectors and FSR2 don't work on Apple's Metal, so light and motion blur were rebuilt accordingly.</div>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <div class="arch-card">
                         <span class="arch-icon">💀</span>
-                        <div class="arch-title">Keeping the codebase together</div>
+                        <div class="arch-title">Keeping the codebase together (impossible mission)</div>
                         <div class="arch-desc">There are more than 230'000 lines of code, with more than 1000 lines of hand-written design requirements to keep in mind. Even with a coding agent the workload still blows over the top.</div>
                     </div>
                 </div>
