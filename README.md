@@ -24,8 +24,8 @@ screenshot of something you cannot read.
 
 | Project | Source | Page |
 |---|---|---|
-| **Continuum** — native macOS control center (Swift/SwiftUI + a Python scanning engine) | [`source/continuum`](source/continuum) | [Page](https://wpygg4125.github.io/projects/continuum.html) |
-| **World Brief** — local-first world news reader, ~700 feeds from 197 nations (Python/FastAPI, vanilla JS, Kotlin) | [`source/world-brief`](source/world-brief) | [Page](https://wpygg4125.github.io/projects/world-brief.html) |
+| **Continuum** — native macOS control center (Swift/SwiftUI + a Python scanning engine) | [`continuum`](https://github.com/PengyueW/continuum) | [Page](https://wpygg4125.github.io/projects/continuum.html) |
+| **World Brief** — local-first world news reader, ~700 feeds from 197 nations (Python/FastAPI, vanilla JS, Kotlin) | [`world-brief`](https://github.com/PengyueW/world-brief) | [Page](https://wpygg4125.github.io/projects/world-brief.html) |
 | **Composer-Conditioned Music Generation** — a decoder-only transformer trained from scratch on 68 composers (PyTorch) | [`source/music-ml`](source/music-ml) | [Page](https://wpygg4125.github.io/projects/music-ml.html) |
 | **华夏五千年 · Historical Territories Timeline Map** — zero-dependency historical map, 8000 BCE to today | [`source/china-map`](source/china-map) | [Page](https://wpygg4125.github.io/projects/china-map.html) · [Live](https://wpygg4125.github.io/projects/china-map/index.html) |
 
@@ -53,7 +53,7 @@ visual work, and the routine implementation that follows once a design is settle
   was done.
 
 The division of labour on each particular code base is described in that project's own README:
-[Continuum](source/continuum/README.md) · [World Brief](source/world-brief/README.md) ·
+[Continuum](https://github.com/PengyueW/continuum) · [World Brief](https://github.com/PengyueW/world-brief) ·
 [Music ML](source/music-ml/README.md) · [China Map](source/china-map/README.md).
 
 ## Contact
@@ -65,4 +65,4 @@ The division of labour on each particular code base is described in that project
 ---
 
 © Pengyue Wang. Individual projects carry their own licences where one applies — see
-[`source/continuum/LICENSE`](source/continuum/LICENSE) (CC BY-NC-SA 4.0) and each project's README.
+[`continuum/LICENSE`](https://github.com/PengyueW/continuum/blob/main/LICENSE) (CC BY-NC-SA 4.0) and each project's README.

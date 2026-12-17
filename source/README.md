@@ -5,19 +5,19 @@ The complete source for every project shown on
 
 | Project | What it is | Source | Page |
 |---|---|---|---|
-| **Continuum** | A native macOS control center — cleaning, disk visualization, security scanning, hardware telemetry, app management. Swift/SwiftUI with a Python scanning engine. | [`continuum/`](continuum) | [Page](https://wpygg4125.github.io/projects/continuum.html) |
-| **World Brief** | A local-first world news reader: ~700 feeds from 197 nations clustered into events, geolocated, ranked and translated entirely on your own machine. Python/FastAPI, vanilla JS, Kotlin. | [`world-brief/`](world-brief) | [Page](https://wpygg4125.github.io/projects/world-brief.html) |
+| **Continuum** | A native macOS control center — cleaning, disk visualization, security scanning, hardware telemetry, app management. Swift/SwiftUI with a Python scanning engine. | [`continuum`](https://github.com/PengyueW/continuum) | [Page](https://wpygg4125.github.io/projects/continuum.html) |
+| **World Brief** | A local-first world news reader: ~700 feeds from 197 nations clustered into events, geolocated, ranked and translated entirely on your own machine. Python/FastAPI, vanilla JS, Kotlin. | [`world-brief`](https://github.com/PengyueW/world-brief) | [Page](https://wpygg4125.github.io/projects/world-brief.html) |
 | **Composer-Conditioned Music Generation** | A decoder-only transformer trained from scratch on 68 classical composers, conditioned on composer, era and music theory. PyTorch. | [`music-ml/`](music-ml) | [Page](https://wpygg4125.github.io/projects/music-ml.html) |
 | **华夏五千年 · Historical Territories Timeline Map** | A zero-dependency static map of 137 Chinese and neighbouring polities across a timeline from 8000 BCE to today. Vanilla HTML/CSS/JS. | [`china-map/`](china-map) | [Page](https://wpygg4125.github.io/projects/china-map.html) · [Live](https://wpygg4125.github.io/projects/china-map/index.html) |
-| **Markdown Peek** | A Quick Look extension for macOS: press Space on a `.md` file to see it rendered, and edit it in place. Swift, Apple frameworks only, with its own Markdown renderer. | [`markdown-preview/`](markdown-preview) | [Page](https://wpygg4125.github.io/projects/markdown-preview.html) |
+| **Markdown Peek** | A Quick Look extension for macOS: press Space on a `.md` file to see it rendered, and edit it in place. Swift, Apple frameworks only, with its own Markdown renderer. | [`markdown-preview`](https://github.com/PengyueW/markdown-preview) | [Page](https://wpygg4125.github.io/projects/markdown-preview.html) |
 | **Upon the Gilded Palace** | A sandbox roguelike in Tang-dynasty Chang'an with offline local-model generation, moving from 2D to 3D. Godot 4.6, C#. **README only** while in development. | [`upon-the-gilded-palace/`](upon-the-gilded-palace) | [Page](https://wpygg4125.github.io/projects/upon-the-gilded-palace.html) |
 | **ETHZ Survival** | A browser roguelite set at ETH Zürich, with procedural art and sound and optional online play. Vanilla JS, Node server. **README only** while in development. | [`ethz-survival/`](ethz-survival) | [Page](https://wpygg4125.github.io/projects/ethz-survival.html) |
 
-Wind Rider, a game I'm building with five teammates, isn't in this folder: its code lives in
+Continuum, World Brief and Markdown Peek each live in their own repository (linked above). Wind Rider, a game I'm building with five teammates, isn't in this folder: its code lives in
 [the team's repository](https://github.com/Nengeldir/ItWorksOnMyMachine), and its page is
 [here](https://wpygg4125.github.io/projects/wind-rider.html).
 
-Each directory carries its own README with the architecture, how to build or run it, and its
+Each project carries its own README with the architecture, how to build or run it, and its
 licence where one applies.
 
 ## What is and is not here
