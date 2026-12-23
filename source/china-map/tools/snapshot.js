@@ -7,21 +7,15 @@ const root = path.join(__dirname, '..'), ref = path.join(__dirname, 'reference.j
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 
 global.window = {};
-for (const [, src] of read('index.html').matchAll(/<script src="(data\/[^"]+)"/g)) (0, eval)(read(src));
-
-const app = read('js/app.js');
-const part = (from, to) => app.slice(app.indexOf(from), app.indexOf(to));
-const engine = new Function('BASEMAP', 'POLITIES',
-  part('var LON=68', '/* ---------- 状态 ---------- */') + part('function frameAt', '/* ---------- 渲染地图图层') +
-  ';return {buildLandGrid, refineItems, activeList, pathOf};')(window.BASEMAP, window.POLITIES);
-engine.buildLandGrid();
+for (const [, src] of read('index.html').matchAll(/<script src="((?:regions|data)\/[^"]+|js\/borders\.js)"/g)) (0, eval)(read(src));
+const engine = window.Borders(window.REGION, window.BASEMAP);
 
 const hash = s => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
 const dates = [...new Set(window.POLITIES.flatMap(p => p.frames.flatMap(f => [f.f, f.t])))].sort((a, b) => a - b);
 const now = {};
 for (let i = 0; i + 1 < dates.length; i++) {
   const t = (dates[i] + dates[i + 1]) / 2;
-  const items = engine.activeList(t).map(a => ({ p: a.p, fr: a.fr, raw: a.fr.ps }));
+  const items = engine.activeAt(window.POLITIES, t).map(a => ({ p: a.p, fr: a.fr, raw: a.fr.ps }));
   if (!items.length) continue;
   const stripes = engine.refineItems(items), out = now[dates[i] + '..' + dates[i + 1]] = {};
   for (const it of items) out[it.p.id] = hash(engine.pathOf(it.rings) + (it.lab || []).map(v => v.toFixed(1)));

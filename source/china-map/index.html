@@ -65,6 +65,8 @@
       <ul class="hlist">
         <li><b>色块</b> — 同一时刻并存的各政权疆域, 以对比色区分, 中心标注国号简称(如「宋」「明」)。</li>
         <li><b>条纹区 <span class="stripe-demo"></span></b> — 两个(或多个)政权拉锯、交战或归属存争的地带, 以双方颜色相间的斜纹表示(如宋金淮南拉锯、蒙宋川蜀之争、抗战沦陷区)。</li>
+        <li><b>线型</b> — 实线: 有条约、勘界或两种以上独立来源; 细线: 单一来源; 虚线淡色: 据遗址或文献推测。早期手工概化的疆界尚未逐条定级, 暂以实线显示。</li>
+        <li><b>圆点</b> — 疆域太小、画不出形状的政权。</li>
         <li><b>悬停</b>色块查看政权起讫;<b>点击</b>弹出详情(都城·开创者·人口·结局·出处)。</li>
         <li>滚轮缩放地图, 拖拽平移。</li>
       </ul>
@@ -90,13 +92,15 @@
 </div>
 
 <!-- 数据 -->
-<script src="data/basemap.js"></script>
+<script src="regions/china.js"></script>
+<script src="data/basemap/china.js"></script>
 <script src="data/sources.js"></script>
 <script src="data/polities_pre.js"></script>
 <script src="data/polities_mid.js"></script>
 <script src="data/polities_late.js"></script>
 <script src="data/emperors1.js"></script>
 <script src="data/emperors2.js"></script>
-<script src="js/app.js"></script>
+<script src="js/borders.js"></script>
+<script src="js/engine.js"></script>
 </body>
 </html>

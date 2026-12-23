@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")/.."
 site=../PengyueW.github.io
 for dir in projects source; do
-  rsync -a --delete --exclude .DS_Store index.html css js data "$site/$dir/china-map/"
+  rsync -a --delete --exclude .DS_Store index.html css js data regions "$site/$dir/china-map/"
 done
 rsync -a --delete --exclude .DS_Store README.md tools "$site/source/china-map/"
 git -C "$site" status --short -- source/china-map projects/china-map

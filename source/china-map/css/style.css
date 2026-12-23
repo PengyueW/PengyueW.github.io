@@ -62,8 +62,13 @@ button { font-family:inherit; cursor:pointer; }
 #gpolity { opacity:.88; }
 #gborder { opacity:.55; }
 .polity { cursor:pointer; transition:filter .15s; }
+circle.polity { pointer-events:all; }          /* 圆点画在不响应鼠标的标注层里 */
 .polity:hover { filter:brightness(1.18); }
 .polity-border { fill:none; stroke:#0a0804; stroke-width:1.1; }
+/* 疆界依据等级: A/B 实线, C 细线, D 虚线淡色 */
+.polity-border.gC { stroke-width:.6; }
+.polity-border.gD { stroke-dasharray:4 3; }
+.polity.gD { fill-opacity:.5; stroke-opacity:0; }
 .noptr { pointer-events:none; }
 .plabel {
   fill:#fff; stroke:rgba(0,0,0,.75); stroke-width:2.6; paint-order:stroke;
