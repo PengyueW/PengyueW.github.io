@@ -45,6 +45,8 @@ data/polities_mid.js    政权: 秦—五代十国
 data/polities_late.js   政权: 宋辽金—1949
 data/emperors1.js       帝王: 传说时代—五代十国
 data/emperors2.js       帝王: 辽宋夏金—1949
+tools/snapshot.js       边界回归检查: 逐时刻比对疆界描迹与 tools/reference.json (node tools/snapshot.js)
+tools/publish.sh        同步到个人主页仓库
 ```
 
 ## 如何构建 (How this was built)
