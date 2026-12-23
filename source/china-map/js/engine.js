@@ -6,7 +6,7 @@
 'use strict';
 
 /* ---------- 时间工具 ---------- */
-var R=window.REGION, B=Borders(R,BASEMAP);
+var R=window.REGION, B=Borders(R,BASEMAP,ISLANDS);
 var T0=R.time[0], T1=R.time[1];          // 时间轴范围
 var W=B.W, H=B.H, PX=B.PX, PY=B.PY, pathOf=B.pathOf;
 function activeList(t){ return B.activeAt(POLITIES,t); }
@@ -60,6 +60,11 @@ function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,
 
 /* ---------- SVG 地图基础 ---------- */
 var svg, defs, gBase, gPolity, gStripe, gBorder, gLabel, tooltip;
+// 图层分两半: 大陆部分受岸线剪裁; 岛屿按自身岸线绘出, 不剪裁
+function layer(attrs){
+  var g=el('g',attrs,svg);
+  return {land:el('g',{'clip-path':'url(#landclip)'},g), isle:el('g',{},g)};
+}
 function buildMap(){
   var wrap=document.getElementById('map');
   svg=el('svg',{viewBox:'0 0 '+W+' '+H, id:'mapsvg'}); wrap.appendChild(svg);
@@ -73,15 +78,16 @@ function buildMap(){
   el('path',{d:landD},clip);
   gBase=el('g',{},svg);
   el('path',{d:landD,'class':'land'},gBase);
+  el('path',{d:BASEMAP.islands.map(function(s){ return pathOf(s.r); }).join(''),'class':'land isle'},gBase);
   // 湖泊与河流
   BASEMAP.lakes.forEach(function(r){ el('path',{d:pathOf([r]),'class':'lake'},gBase); });
   BASEMAP.rivers.forEach(function(rv){
     var d=''; rv.p.forEach(function(p,i){ d+=(i?'L':'M')+PX(p[0]).toFixed(1)+' '+PY(p[1]).toFixed(1); });
     el('path',{d:d,'class':'river'},gBase);
   });
-  gPolity=el('g',{'clip-path':'url(#landclip)',id:'gpolity'},svg);
-  gStripe=el('g',{'clip-path':'url(#landclip)'},svg);
-  gBorder=el('g',{'clip-path':'url(#landclip)',id:'gborder','class':'noptr'},svg);
+  gPolity=layer({id:'gpolity'});
+  gStripe=layer({});
+  gBorder=layer({id:'gborder','class':'noptr'});
   gLabel=el('g',{'class':'noptr'},svg);
   tooltip=div('tooltip',document.body); tooltip.style.display='none';
   initPanZoom(wrap);
@@ -125,16 +131,15 @@ function initPanZoom(wrap){
 var lastKey='';
 function renderMap(){
   var act=activeList(state.t);
-  var key=act.map(function(a){return a.p.id+'@'+a.fr.f;}).join('|');
+  var key=act.map(function(a){return a.p.id+'@'+a.fr.f+a.isl.map(function(o){return o.id+o.h.f;});}).join('|');
   if(key===lastKey){ return act; }
   lastKey=key;
-  gPolity.innerHTML=''; gStripe.innerHTML=''; gBorder.innerHTML=''; gLabel.innerHTML='';
+  [gPolity,gStripe,gBorder].forEach(function(l){ l.land.innerHTML=l.isle.innerHTML=''; });
+  gLabel.innerHTML='';
   // 清理旧 pattern/clip
   Array.prototype.slice.call(defs.querySelectorAll('.dyn')).forEach(function(n){n.remove();});
 
-  var items=act.map(function(a){
-    return {p:a.p, fr:a.fr, raw:a.fr.ps};
-  });
+  var items=act;
   var stripes=B.refineItems(items);
   items.forEach(function(it){ it.d=pathOf(it.rings); });
   // 填充 + 交互。色块与描边都不透明, 半透明交给整个图层 (CSS #gpolity{opacity})
@@ -142,26 +147,33 @@ function renderMap(){
   // 三国交界处更结成斑点; 整层合成一次则无论怎么叠都只上一次色。
   items.forEach(function(it){
     var g=it.fr.g?' g'+it.fr.g:'';
-    var path=it.dot
-      ? el('circle',{cx:it.lab[0],cy:it.lab[1],r:3.2,fill:it.p.c,stroke:'#0a0804','stroke-width':0.8,'class':'polity'},gLabel)
-      : el('path',{d:it.d,fill:it.p.c,stroke:it.p.c,'stroke-width':1.1,'stroke-linejoin':'round','class':'polity'+g},gPolity);
-    path.addEventListener('pointerenter',function(e){ showTip(it.p,e); });
-    path.addEventListener('pointermove',function(e){ moveTip(e); });
-    path.addEventListener('pointerleave',function(){ hideTip(); });
-    path.addEventListener('click',function(e){
-      if(document.getElementById('map')._movedRef()) return;
-      e.stopPropagation(); hideTip(); openCard(it.p);
+    var shapes=[];
+    if(it.dot) shapes.push(el('circle',{cx:it.lab[0],cy:it.lab[1],r:3.2,fill:it.p.c,stroke:'#0a0804','stroke-width':0.8,'class':'polity'},gLabel));
+    else if(it.d){
+      shapes.push(el('path',{d:it.d,fill:it.p.c,stroke:it.p.c,'stroke-width':1.1,'stroke-linejoin':'round','class':'polity'+g},gPolity.land));
+      el('path',{d:it.d,'class':'polity-border'+g},gBorder.land);
+    }
+    if(it.isles.length) shapes.push(el('path',{d:it.isles.map(function(s){return s.d;}).join(''),fill:it.p.c,'class':'polity'},gPolity.isle));
+    shapes.forEach(function(path){
+      path.addEventListener('pointerenter',function(e){ showTip(it.p,e); });
+      path.addEventListener('pointermove',function(e){ moveTip(e); });
+      path.addEventListener('pointerleave',function(){ hideTip(); });
+      path.addEventListener('click',function(e){
+        if(document.getElementById('map')._movedRef()) return;
+        e.stopPropagation(); hideTip(); openCard(it.p);
+      });
     });
-    if(!it.dot) el('path',{d:it.d,'class':'polity-border'+g},gBorder);
   });
   // 拉锯/占领重叠区条纹 (仅数据 ov:1 标记的政权参与)
   stripes.forEach(function(s){
     var A=items[s.a], B=items[s.b];
     var pid='pat_'+A.p.id+'_'+B.p.id;
+    if(!document.getElementById(pid)){
     var pat=el('pattern',{id:pid,'class':'dyn',width:14,height:14,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
     el('rect',{x:0,y:0,width:7,height:14,fill:A.p.c},pat);
     el('rect',{x:7,y:0,width:7,height:14,fill:B.p.c},pat);
-    el('path',{d:pathOf(s.rings),fill:'url(#'+pid+')','fill-opacity':0.96,'class':'noptr'},gStripe);
+    }
+    el('path',{d:s.isle?s.isle.d:pathOf(s.rings),fill:'url(#'+pid+')','fill-opacity':0.96,'class':'noptr'},s.isle?gStripe.isle:gStripe.land);
   });
   // 标签: 落在疆域"最深处"(见 refineItems 第12步), 字号同时受面积与内切半径约束
   items.forEach(function(it){
@@ -194,7 +206,8 @@ function openCard(p){
   var pop=(p.pop||[]).map(function(x){
     return '<tr><td>'+fmtY(x[0])+'</td><td>'+esc(x[1])+'</td></tr>';
   }).join('');
-  var ids=(p.srcs||[]).concat(fr&&fr.srcs||[]);
+  var isl=B.islesOf(p.id,state.t);
+  var ids=isl.reduce(function(a,o){ return a.concat(o.h.srcs); },(p.srcs||[]).concat(fr&&fr.srcs||[]));
   var srcs=ids.filter(function(id,i){ return ids.indexOf(id)===i; }).map(function(id){
     var s=SOURCES.find(function(s){return s.id===id;});
     return s?'<li>'+esc(s.zh)+'</li>':'';
@@ -213,6 +226,9 @@ function openCard(p){
       (pop?'<h3>人口</h3><table class="pop">'+pop+'</table>':'')+
       (p.note?'<h3>概述</h3><p class="note">'+esc(p.note)+'</p>':'')+
       (fr&&fr.g?'<h3>此刻疆界的依据</h3><p class="note">'+fr.g+' 级 · '+GRADES[fr.g]+(fr.note?'。'+esc(fr.note):'')+'</p>':'')+
+      (isl.length?'<h3>此刻据有的岛屿</h3><ul class="srcs">'+isl.map(function(o){
+        return '<li><b>'+esc(o.n)+'</b> '+fmtRange(o.h.f,o.h.t)+' · '+o.h.g+' 级'+(o.h.ov?' · 争夺中':'')+(o.h.note?'<br>'+esc(o.h.note):'')+'</li>';
+      }).join('')+'</ul>':'')+
       (srcs?'<h3>本条主要来源</h3><ul class="srcs">'+srcs+'</ul>':'')+
       '<button class="linkbtn" onclick="document.getElementById(\'srcbtn\').click()">查看全部来源与精度说明 →</button>'+
     '</div>';

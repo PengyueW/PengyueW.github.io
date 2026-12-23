@@ -1,9 +1,9 @@
 /* ============================================================
    疆界引擎: 投影、某一时刻的政权清单、疆域精化。
    不碰 DOM, 不含分区专属内容; 分区设置见 regions/*.js。
-   用法: var B=Borders(REGION, BASEMAP); B.refineItems(items)
+   用法: var B=Borders(REGION, BASEMAP, ISLANDS), items=B.activeAt(POLITIES,t), stripes=B.refineItems(items)
    ============================================================ */
-window.Borders=function(R, BASEMAP){
+window.Borders=function(R, BASEMAP, ISLANDS){
 'use strict';
 
 /* ---------- 投影 ---------- */
@@ -49,7 +49,8 @@ function pathOf(rings){
                 每一步都对遍历方向对称, 且误差有硬上限, 相邻两国沿共享格线
                 得到的曲线仍逐点重合, 缝合处不会裂开;
     12  标注锚点 取各国"最深处"(到异属格距离最大的格)作为国号落点;
-    13  斜纹层   ov 政权与他国的重叠区。 */
+    13  斜纹层   ov 政权与他国的重叠区。
+   岛屿 (BASEMAP.islands) 不进网格, 第9步之前整岛定归属, 按真实岸线绘出。 */
 var CHAIKIN_IT=2;      // 收尾的 Chaikin 切角次数
 var TAUBIN_IT=6;       // Taubin(λ/μ) 低通趟数 —— 平滑宽度约 2.5 格且不收缩
 var TAU_L=0.58, TAU_M=-0.62;
@@ -106,6 +107,56 @@ function buildLandGrid(){
     if(hit) near.push(c);
   }
   coastSea=Int32Array.from(near);
+}
+/* ---------- 岛屿 ----------
+   整岛一个归属: 先查 data/islands.js 的时间表; 表外的近岸小岛 (及表中 coast:1 者)
+   随 0.9° 以内最近的大陆格; 其余留白。 */
+var isles=[], NEAR=6;
+function buildIsles(){
+  isles=(BASEMAP.islands||[]).map(function(b){
+    var s={id:b.id, d:pathOf(b.r), area:0, near:-1}, main=null, best=1e9;
+    b.r.forEach(function(r){
+      var p=r.map(function(q){ return [PX(q[0]),PY(q[1])]; }), a=0;
+      for(var i=0,j=p.length-1;i<p.length;j=i++) a+=p[j][0]*p[i][1]-p[i][0]*p[j][1];
+      if(Math.abs(a/2)>s.area){ s.area=Math.abs(a/2); main=p; }
+      if(b.id&&!ISLANDS[b.id].coast) return;
+      r.forEach(function(q){
+        var gx=Math.floor((q[0]-GLON0)/CELL), gy=Math.floor((q[1]-GLAT0)/CELL);
+        for(var y=Math.max(0,gy-NEAR);y<=Math.min(GNY-1,gy+NEAR);y++)
+          for(var x=Math.max(0,gx-NEAR);x<=Math.min(GNX-1,gx+NEAR);x++){
+            if(!landMask[y*GNX+x]) continue;
+            var dd=Math.hypot(GLON0+(x+0.5)*CELL-q[0], GLAT0+(y+0.5)*CELL-q[1]);
+            if(dd<best&&dd<=NEAR*CELL){ best=dd; s.near=y*GNX+x; }
+          }
+      });
+    });
+    return deepest(s,main);
+  });
+}
+// 标注落点: 最大的一块岛上离岸最远处, 及其内切半径 (投影 px)
+function deepest(s,p){
+  var xs=p.map(function(q){return q[0];}), ys=p.map(function(q){return q[1];});
+  var x0=Math.min.apply(0,xs), y0=Math.min.apply(0,ys), w=Math.max.apply(0,xs)-x0, h=Math.max.apply(0,ys)-y0;
+  s.lab=p[0]; s.labR=0;
+  for(var u=1;u<16;u++)for(var v=1;v<16;v++){
+    var x=x0+w*u/16, y=y0+h*v/16, inside=false, near=1e9;
+    for(var i=0,j=p.length-1;i<p.length;j=i++){
+      var a=p[j], b=p[i], dx=b[0]-a[0], dy=b[1]-a[1];
+      if((a[1]>y)!==(b[1]>y)&&x<dx*(y-a[1])/dy+a[0]) inside=!inside;
+      var k=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));
+      near=Math.min(near,Math.hypot(a[0]+k*dx-x,a[1]+k*dy-y));
+    }
+    if(inside&&near>s.labR){ s.labR=near; s.lab=[x,y]; }
+  }
+  return s;
+}
+// 某政权此刻据有的表列岛屿
+function islesOf(id,t){
+  var out=[];
+  for(var k in ISLANDS) ISLANDS[k].held.forEach(function(h){
+    if(h.y===id&&t>=h.f&&t<h.t) out.push({id:k, n:ISLANDS[k].n, h:h});
+  });
+  return out;
 }
 // 带标记的桶式 Dijkstra: 以各国边界格为源, 只在无主格中扩散
 // (故不会"穿过"别国), 陆地代价1、海面代价 SEAMUL。返回最近国编号与距离。
@@ -490,6 +541,19 @@ function refineItems(items){
       if(reassign[l3]>=0) finCells[reassign[l3]].push(mc);   // 接收国的清单同步跟上
     }
   }
+  // 岛屿归属。两方争夺者先归其一, 再加条纹
+  var stripes=[];
+  items.forEach(function(it){ it.isles=[]; });
+  isles.forEach(function(s){
+    var who=[];
+    if(s.id) items.forEach(function(it,ix){ if(it.isl.some(function(o){return o.id===s.id;})) who.push(ix); });
+    if(!who.length&&s.near>=0){
+      if(own2[s.near]>=0) who.push(own2[s.near]);
+      items.forEach(function(it,ix){ if(it.fr.ov&&it.mask[s.near]&&who.indexOf(ix)<0) who.push(ix); });
+    }
+    if(who.length) items[who[0]].isles.push(s);
+    if(who.length>1) stripes.push({a:Math.min(who[0],who[1]),b:Math.max(who[0],who[1]),isle:s});
+  });
   // 9. 近岸外扩两格 (最终被陆地剪裁, 仅保证覆盖到真实海岸线/近岸小岛)
   for(var round=0;round<2;round++){
     var adds=[];
@@ -572,6 +636,8 @@ function refineItems(items){
   }
   items.forEach(function(it){
     if(it.lab){ it.labR=it.labD/10*CELL*SX; return; }
+    var big=it.isles.reduce(function(m,s){ return !m||s.area>m.area?s:m; },null);   // 只有岛屿的政权
+    if(big){ it.lab=big.lab; it.labA=big.area; it.labR=big.labR; return; }
     // ov 覆盖层在归属判定中把格子全让给了他国, 无"最深处"可取 —— 退回原多边形形心
     var best=null;
     it.raw.forEach(function(r){
@@ -587,9 +653,8 @@ function refineItems(items){
     if(!best) return;
     it.lab=[best[0],best[1]]; it.labA=best[2]; it.labR=Math.sqrt(best[2])/1.7;
   });
-  items.forEach(function(it){ it.dot=!it.fr.ov&&it.lab&&it.land<DOT; });
+  items.forEach(function(it){ it.dot=!it.fr.ov&&it.lab&&it.land<DOT&&!it.isles.length; });
   // 13. 拉锯/占领重叠区 (帧数据 ov:1 标记) → 斜纹层
-  var stripes=[];
   for(i=0;i<n;i++)for(j=i+1;j<n;j++){
     if(!(items[i].fr.ov||items[j].fr.ov)) continue;
     var pm=null, num=0;
@@ -620,7 +685,7 @@ function activeAt(polities,t){
   polities.forEach(function(p){
     if(t>=p.f && t<p.t){
       var fr=frameAt(p,t);
-      if(fr) out.push({p:p,fr:fr});
+      if(fr) out.push({p:p, fr:fr, raw:fr.ps, isl:islesOf(p.id,t)});
     }
   });
   // 中原主线排前 (条纹绘制顺序: 先大后小)
@@ -632,5 +697,7 @@ function activeAt(polities,t){
 }
 
 buildLandGrid();
-return {W:W, H:H, PX:PX, PY:PY, pathOf:pathOf, refineItems:refineItems, frameAt:frameAt, activeAt:activeAt};
+buildIsles();
+return {W:W, H:H, PX:PX, PY:PY, pathOf:pathOf, refineItems:refineItems, frameAt:frameAt, activeAt:activeAt, islesOf:islesOf,
+  cellAt:function(lon,lat){ return Math.floor((lat-GLAT0)/CELL)*GNX+Math.floor((lon-GLON0)/CELL); }, isLand:function(c){ return !!landMask[c]; }};
 };

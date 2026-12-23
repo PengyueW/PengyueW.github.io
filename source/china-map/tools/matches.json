@@ -1,0 +1,14 @@
+{
+"Xia Dynasty":"xia","Shang Dynasty":"shang","Zhou Dynasty":"xizhou","Eastern Zhou":"zhouroyal",
+"Jin":"jinstate","Chu":"chustate","Qin":"qinstate","Qi":"qistate","Song":"songstate","Lu":"lustate","Zheng":"zhengstate","Yan":"yanstate","Wu":"wuspring","Yue":"yuestate",
+"Zhao":"zhaostate","Wei":"weistate","Han":"hanstate","Zhongshan":"zhongshan",
+"Qin Dynasty":"qin","Western Chu":"xichu","Xiongnu":"xiongnu","Southern Xiongnu":"nanxiongnu","Nanyue":"nanyue","Minyue":"minyue","Gojoseon":"weiman",
+"Han Dynasty":[[9,"hanwest"],[9999,"haneast"]],"Xin Dynasty":"xin","Xianbei":"xianbei","Goguryeo":"gaogouli",
+"Cao Wei":"caowei","Shu Han":"shuhan","Eastern Wu":"sunwu","Western Jin":[[317,"jinwest"],[9999,"jineast"]],
+"Cheng Han":"chenghan","Former Zhao":"hanzhao","Later Zhao":"houzhao","Former Yan":"qianyan","Former Liang":"qianliang","Former Qin":"qianqin","Later Yan":"houyan","Later Qin":"houqin","Later Liang":"houliang16","Northern Liang":"beiliang","Xia":"huxia",
+"Northern Wei":"beiwei","Rouran Khaganate":"rouran","Tuyuhun":"tuyuhun","Liu Song Dynasty":"liusong","Southern Qi":"nanqi","Liang Dynasty":"liangdyn","Chen Dynasty":"chendyn","Eastern Wei":"dongwei","Western Wei":"xiwei","Northern Qi":"beiqi","Northern Zhou":"beizhou",
+"Sui Dynasty":"sui","Tang Dynasty":"tang","Göktürk Khaganate":"tujue","Eastern Göktürks":"dongtujue","Uyghur Khaganate":"huihu","Yenisei Kyrgyz":"xiajiasi","Tibetan Empire":"tubo","Tibetans":"tubofan","Nanzhao":"nanzhao","Balhae":"bohai","Unified Silla":"xinluo","Goryeo":"gaoli",
+"Later Liang Dynasty":"houliang","Later Tang":"houtang","Later Jin":[[930,"later-jin"],[9999,"houjin5"]],"Later Han":"houhan5","Later Zhou":"houzhou","Southern Wu":"wu10","Southern Tang":"nantang","Wuyue":"wuyue","Min":"minstate","Southern Chu":"chu10","Southern Han":"nanhan","Former Shu":"qianshu","Later Shu":"houshu","Jingnan":"jingnan","Northern Han":"beihan",
+"Liao Dynasty":"liao","Kara-Khitans":"xiliao","Northern Song":"songN","Western Xia":"xixia","Great Jin":"jindyn","Southern Song":"songS","Kingdom of Dali":"dali","Đại Việt":"davietnam","Mongol Empire":"menggu","Yuan Dynasty":"yuan","Northern Yuan":"beiyuan","Ming Dynasty":"ming","Joseon":"chaoxian","Korean Empire":"chaoxian",
+"Later Jin Dynasty":"houjin","Qing Dynasty":"qing","Southern Ming":"nanming","Dzungar Khanate":"zhunger","Taiping Heavenly Kingdom":"taiping","Republic of China":"roc","Great Mongol State":"mongolia","Mongolian People's Republic":"mongolia","Mongolia":"mongolia","Empire of Japan":"riben","Chinese Communists":"redbase","Communist Party of China":"redbase","People's Republic of China":"prc"
+}
