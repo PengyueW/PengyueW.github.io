@@ -1,12 +1,12 @@
 // Interface text: English (keys and notes: see zh-Hans)
 I18N.add({ui:{
 locale:'en-GB',
-'title.china':'Five Thousand Years of China', 'title.mideast':'Middle East', 'title.europe':'Europe', 'title.india':'India and South-East Asia', 'title.africa':'Africa', 'title.latam':'Latin America',
+'title.china':'Five Thousand Years of China', 'title.mideast':'The Roots of the Middle East', 'title.europe':'Ancient and Modern Europe', 'title.india':'Historical India and South-East Asia', 'title.africa':'Where it all started: Africa', 'title.latam':'Jungles and Mountains of Latin America',
 pageTitle:'{title} · Historical borders through time', tagline:'Historical borders through time · {from} to today',
 'btn.help':'Legend and help', 'btn.sources':'Sources', language:'Language', loading:'Loading…', close:'Close',
 'home.title':'The Wheel', 'home.back':'World map', 'home.backTip':'Back to the home screen', 'home.maps':'Choose a map',
-'home.intro':'Drag a timeline and watch states rise, spread and vanish, from the first farmers to today. Six maps, each border with its source and a grade for how sure it is.',
-'home.hint':'Choose a piece of land. Colours show which map opens, not political borders; the dashed frame is the full area of that map, and the maps overlap.',
+'home.intro':'Drag a timeline and watch states rise, spread and vanish.',
+'home.hint':'Click on a piece of land to open their map. Some parts overlap.',
 'home.prep':'in preparation', 'home.states':{one:'{n} state',other:'{n} states'},
 'home.credits':'State borders: {a} (CC BY 4.0), with changes. Coasts and rivers: {b} (public domain).', 'home.sources':'All sources',
 'area.china':'China, Japan, Korea, Mongolia', 'area.mideast':'Greece to the Indus, Sudan to the Caspian', 'area.europe':'Iceland to the Urals, with the Mediterranean', 'area.india':'The Indus to New Guinea', 'area.africa':'All of Africa, with Arabia', 'area.latam':'Mexico to Cape Horn',

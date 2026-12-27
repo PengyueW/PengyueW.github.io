@@ -1,12 +1,12 @@
 // 介面文字 · 繁體中文 (鍵與說明見 zh-Hans)
 I18N.add({ui:{
 locale:'zh-Hant',
-'title.china':'華夏五千年', 'title.mideast':'中東', 'title.europe':'歐洲', 'title.india':'印度與東南亞', 'title.africa':'非洲', 'title.latam':'拉丁美洲',
+'title.china':'華夏五千年', 'title.mideast':'中東溯源', 'title.europe':'古今歐洲', 'title.india':'歷史上的印度與東南亞', 'title.africa':'一切開始的地方: 非洲', 'title.latam':'拉丁美洲的雨林與群山',
 pageTitle:'{title} · 歷史疆域時間地圖', tagline:'歷史疆域時間地圖 · {from} — 今',
 'btn.help':'圖例·說明', 'btn.sources':'來源·考據', language:'語言', loading:'載入中…', close:'關閉',
 'home.title':'The Wheel', 'home.back':'世界地圖', 'home.backTip':'回到總首頁', 'home.maps':'選擇地圖',
-'home.intro':'拖動時間軸, 看歷代國家興起、擴張與消亡, 從最早的農人到今天。六張地圖, 每段疆界都註明出處與可信程度。',
-'home.hint':'點選一片陸地。顏色只表示打開哪張地圖, 不表示國界; 虛線框為該圖的完整範圍, 各圖彼此有重疊。',
+'home.intro':'拖動時間軸, 看歷代國家興起、擴張與消亡。',
+'home.hint':'點擊一片陸地即可打開它的地圖。部分區域相互重疊。',
 'home.prep':'編製中', 'home.states':{other:'{n} 個政權'},
 'home.credits':'政權疆域: {a} (CC BY 4.0), 有修訂。海岸與河流: {b} (公有領域)。', 'home.sources':'全部來源',
 'area.china':'中國、日本、朝鮮半島、蒙古', 'area.mideast':'希臘至印度河, 蘇丹至裏海', 'area.europe':'冰島至烏拉爾, 含地中海', 'area.india':'印度河至新幾內亞', 'area.africa':'全非洲, 含阿拉伯半島', 'area.latam':'墨西哥至合恩角',

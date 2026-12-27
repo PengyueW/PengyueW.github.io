@@ -1,12 +1,12 @@
 // Oberflächentexte: Deutsch (Schlüssel und Hinweise: siehe zh-Hans)
 I18N.add({ui:{
 locale:'de',
-'title.china':'Fünftausend Jahre China', 'title.mideast':'Naher Osten', 'title.europe':'Europa', 'title.india':'Indien und Südostasien', 'title.africa':'Afrika', 'title.latam':'Lateinamerika',
+'title.china':'Fünftausend Jahre China', 'title.mideast':'Die Wurzeln des Nahen Ostens', 'title.europe':'Das alte und das moderne Europa', 'title.india':'Das historische Indien und Südostasien', 'title.africa':'Wo alles begann: Afrika', 'title.latam':'Dschungel und Berge Lateinamerikas',
 pageTitle:'{title} · Historische Grenzen im Zeitverlauf', tagline:'Historische Grenzen im Zeitverlauf · {from} bis heute',
 'btn.help':'Legende und Hilfe', 'btn.sources':'Quellen', language:'Sprache', loading:'Wird geladen…', close:'Schließen',
 'home.title':'The Wheel', 'home.back':'Weltkarte', 'home.backTip':'Zurück zur Startseite', 'home.maps':'Karte wählen',
-'home.intro':'Ziehen Sie an der Zeitleiste und sehen Sie Staaten entstehen, wachsen und verschwinden, von den ersten Bauern bis heute. Sechs Karten, jede Grenze mit Quelle und Angabe, wie sicher sie ist.',
-'home.hint':'Wählen Sie ein Stück Land. Die Farben zeigen, welche Karte sich öffnet, keine Staatsgrenzen; der gestrichelte Rahmen ist das ganze Gebiet der Karte, und die Karten überschneiden sich.',
+'home.intro':'Ziehen Sie an der Zeitleiste und sehen Sie Staaten entstehen, wachsen und verschwinden.',
+'home.hint':'Klicken Sie auf ein Stück Land, um seine Karte zu öffnen. Manche Teile überschneiden sich.',
 'home.prep':'in Arbeit', 'home.states':{one:'{n} Staat',other:'{n} Staaten'},
 'home.credits':'Staatsgrenzen: {a} (CC BY 4.0), bearbeitet. Küsten und Flüsse: {b} (gemeinfrei).', 'home.sources':'Alle Quellen',
 'area.china':'China, Japan, Korea, Mongolei', 'area.mideast':'Griechenland bis zum Indus, Sudan bis zum Kaspischen Meer', 'area.europe':'Island bis zum Ural, mit dem Mittelmeer', 'area.india':'Vom Indus bis Neuguinea', 'area.africa':'Ganz Afrika, mit Arabien', 'area.latam':'Mexiko bis Kap Hoorn',

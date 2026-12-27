@@ -32,7 +32,7 @@ function line(a,b){
 }
 
 /* ---------- 世界地图 ---------- */
-var LABEL={china:[107,34],mideast:[49,30],europe:[22,51],india:[96,14],africa:[20,6],latam:[-61,-11]};      // 图名的位置
+var LABEL={china:[108,38],mideast:[49,30],europe:[22,51],india:[95,11],africa:[20,6],latam:[-61,-11]};      // 图名的位置
 function link(id){ return 'map.html?r='+id+'&lang='+I18N.lang; }
 function lit(id,on){
   Array.prototype.forEach.call(document.querySelectorAll('[data-r="'+id+'"]'),function(e){ e.classList.toggle('lit',on); });

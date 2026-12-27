@@ -1,12 +1,12 @@
 // Textes de l'interface : français (clés et remarques : voir zh-Hans). Espace insécable avant : ; ! ? %
 I18N.add({ui:{
 locale:'fr',
-'title.china':'Cinq mille ans de Chine', 'title.mideast':'Moyen-Orient', 'title.europe':'Europe', 'title.india':'Inde et Asie du Sud-Est', 'title.africa':'Afrique', 'title.latam':'Amérique latine',
+'title.china':'Cinq mille ans de Chine', 'title.mideast':'Les racines du Moyen-Orient', 'title.europe':'L’Europe ancienne et moderne', 'title.india':'L’Inde historique et l’Asie du Sud-Est', 'title.africa':'Là où tout a commencé : l’Afrique', 'title.latam':'Jungles et montagnes d’Amérique latine',
 pageTitle:'{title} · Frontières historiques au fil du temps', tagline:'Frontières historiques au fil du temps · de {from} à nos jours',
 'btn.help':'Légende et aide', 'btn.sources':'Sources', language:'Langue', loading:'Chargement…', close:'Fermer',
 'home.title':'The Wheel', 'home.back':'Carte du monde', 'home.backTip':'Retour à l’accueil', 'home.maps':'Choisir une carte',
-'home.intro':'Faites glisser la frise et voyez les États naître, s’étendre et disparaître, des premiers agriculteurs à nos jours. Six cartes, où chaque frontière a sa source et son degré de certitude.',
-'home.hint':'Choisissez une terre. Les couleurs indiquent la carte qui s’ouvre, pas des frontières politiques ; le cadre en pointillé montre toute l’étendue de cette carte, et les cartes se recoupent.',
+'home.intro':'Faites glisser la frise et voyez les États naître, s’étendre et disparaître.',
+'home.hint':'Cliquez sur une terre pour ouvrir sa carte. Certaines parties se recoupent.',
 'home.prep':'en préparation', 'home.states':{one:'{n} État',other:'{n} États'},
 'home.credits':'Frontières des États : {a} (CC BY 4.0), modifiées. Côtes et cours d’eau : {b} (domaine public).', 'home.sources':'Toutes les sources',
 'area.china':'Chine, Japon, Corée, Mongolie', 'area.mideast':'De la Grèce à l’Indus, du Soudan à la Caspienne', 'area.europe':'De l’Islande à l’Oural, avec la Méditerranée', 'area.india':'De l’Indus à la Nouvelle-Guinée', 'area.africa':'Toute l’Afrique, avec l’Arabie', 'area.latam':'Du Mexique au cap Horn',

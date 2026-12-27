@@ -1,12 +1,12 @@
 // Textos de la interfaz: español (claves y notas: véase zh-Hans)
 I18N.add({ui:{
 locale:'es',
-'title.china':'Cinco mil años de China', 'title.mideast':'Oriente Medio', 'title.europe':'Europa', 'title.india':'India y el Sudeste Asiático', 'title.africa':'África', 'title.latam':'América Latina',
+'title.china':'Cinco mil años de China', 'title.mideast':'Las raíces de Oriente Medio', 'title.europe':'Europa antigua y moderna', 'title.india':'La India histórica y el Sudeste Asiático', 'title.africa':'Donde todo empezó: África', 'title.latam':'Selvas y montañas de América Latina',
 pageTitle:'{title} · Fronteras históricas en el tiempo', tagline:'Fronteras históricas en el tiempo · de {from} a hoy',
 'btn.help':'Leyenda y ayuda', 'btn.sources':'Fuentes', language:'Idioma', loading:'Cargando…', close:'Cerrar',
 'home.title':'The Wheel', 'home.back':'Mapa del mundo', 'home.backTip':'Volver al inicio', 'home.maps':'Elegir un mapa',
-'home.intro':'Arrastre la línea de tiempo y vea los Estados nacer, extenderse y desaparecer, desde los primeros agricultores hasta hoy. Seis mapas, cada frontera con su fuente y su grado de certeza.',
-'home.hint':'Elija una tierra. Los colores indican qué mapa se abre, no fronteras políticas; el marco discontinuo es toda la extensión de ese mapa, y los mapas se solapan.',
+'home.intro':'Arrastre la línea de tiempo y vea los Estados nacer, extenderse y desaparecer.',
+'home.hint':'Haga clic en una tierra para abrir su mapa. Algunas partes se solapan.',
 'home.prep':'en preparación', 'home.states':{one:'{n} Estado',other:'{n} Estados'},
 'home.credits':'Fronteras de los Estados: {a} (CC BY 4.0), con cambios. Costas y ríos: {b} (dominio público).', 'home.sources':'Todas las fuentes',
 'area.china':'China, Japón, Corea, Mongolia', 'area.mideast':'De Grecia al Indo, de Sudán al Caspio', 'area.europe':'De Islandia a los Urales, con el Mediterráneo', 'area.india':'Del Indo a Nueva Guinea', 'area.africa':'Toda África, con Arabia', 'area.latam':'De México al cabo de Hornos',

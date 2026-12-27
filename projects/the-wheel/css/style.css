@@ -299,7 +299,7 @@ circle.polity { pointer-events:all; r:calc(3.2px*var(--k)); stroke-width:calc(.8
 @media (max-width: 600px) {
   #topbar { height:auto; flex-wrap:wrap; gap:4px 6px; padding:8px 10px 14px; }
   #brand { flex:1; min-width:0; }
-  #brand b { font-size:15px; letter-spacing:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #brand b { display:block; font-size:14px; line-height:1.2; letter-spacing:0; text-wrap:balance; }
   #topbar .spacer { display:none; }
   .tbtn span { display:none; }
   #home { justify-content:center; }

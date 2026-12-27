@@ -2,13 +2,13 @@
 I18N.add({ui:{
 locale:'zh-Hans',
 // 标题
-'title.china':'华夏五千年', 'title.mideast':'中东', 'title.europe':'欧洲', 'title.india':'印度与东南亚', 'title.africa':'非洲', 'title.latam':'拉丁美洲',
+'title.china':'华夏五千年', 'title.mideast':'中东溯源', 'title.europe':'古今欧洲', 'title.india':'历史上的印度与东南亚', 'title.africa':'一切开始的地方: 非洲', 'title.latam':'拉丁美洲的雨林与群山',
 pageTitle:'{title} · 历史疆域时间地图', tagline:'历史疆域时间地图 · {from} — 今',
 'btn.help':'图例·帮助', 'btn.sources':'来源·考据', language:'语言', loading:'载入中…', close:'关闭',
 // 总首页 (area.*: 各图的范围)
 'home.title':'The Wheel', 'home.back':'世界地图', 'home.backTip':'回到总首页', 'home.maps':'选择地图',
-'home.intro':'拖动时间轴, 看历代国家兴起、扩张与消亡, 从最早的农人到今天。六张地图, 每段疆界都注明出处与可信程度。',
-'home.hint':'点选一片陆地。颜色只表示打开哪张地图, 不表示国界; 虚线框为该图的完整范围, 各图彼此有重叠。',
+'home.intro':'拖动时间轴, 看历代国家兴起、扩张与消亡。',
+'home.hint':'点击一片陆地即可打开它的地图。部分区域相互重叠。',
 'home.prep':'编制中', 'home.states':{other:'{n} 个政权'},
 'home.credits':'政权疆域: {a} (CC BY 4.0), 有修订。海岸与河流: {b} (公有领域)。', 'home.sources':'全部来源',
 'area.china':'中国、日本、朝鲜半岛、蒙古', 'area.mideast':'希腊至印度河, 苏丹至里海', 'area.europe':'冰岛至乌拉尔, 含地中海', 'area.india':'印度河至新几内亚', 'area.africa':'全非洲, 含阿拉伯半岛', 'area.latam':'墨西哥至合恩角',

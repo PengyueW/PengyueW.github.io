@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Wheel · Historical Borders Through Time — Pengyue Wang</title>
+    <title>The Wheel · Historically accurate Borders Through Time — Pengyue Wang</title>
     <meta name="description" content="Six historical maps in one dependency-free static site: drag a timeline from the first farmers to today and watch states, empires and peoples rise and fall across the world.">
     <link href="../bootstrap.min.css" rel="stylesheet">
     <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico?">
@@ -251,6 +251,10 @@
         .req-key { color: rgba(255,255,255,0.5); }
         .req-val { font-weight: 600; text-align: right; }
 
+        .refs .req-key { flex: 0 0 130px; }
+        .refs .req-val { flex: 1 1 260px; font-weight: 400; text-align: left; }
+        .refs a { color: var(--hm-gold-2); }
+
         .honesty-note {
             border-left: 3px solid var(--hm-gold-2);
             padding: 18px 24px;
@@ -348,10 +352,11 @@
         <div class="hero-grid"></div>
         <div class="hero-inner">
             <div class="app-icon">🌍</div>
-            <h1>The Wheel<span class="cn">Historical borders through time</span></h1>
+            <h1>The Wheel<span class="cn">Historically accurate borders through time</span></h1>
             <div class="eyebrow-pill">Zero-dependency static site</div>
-            <p class="hero-tagline">Drag a timeline from the first farmers to today and watch states, empires and peoples rise, contract, and fall in place, on six maps from Cape Horn to Japan.</p>
-
+            <p class="hero-tagline">Drag a timeline from the first civilisations to modern skyscrapers and watch states, empires, and peoples lives rise, contract, and fall, 
+                on six maps that track back to the oldest civilisations of the world.
+                Scroll down for cited sources.</p>
             <a href="the-wheel/index.html" class="btn-launch">🗺️ Launch the Maps</a>
             <div class="launch-meta">No install &nbsp;·&nbsp; No build step &nbsp;·&nbsp; Runs entirely in the browser</div>
         </div>
@@ -362,16 +367,18 @@
             <div class="free-banner">
                 <h2 class="fw-bold mb-2">From one map of China to the whole world</h2>
                 <p class="lead mb-0" style="color: rgba(255,255,255,0.75);">
-                    This started as a small fun project I felt like doing after reading some modern Ming-dynasty novel:
-                    one map of China and its neighbours, in Chinese only. It has since grown to six maps in eight languages.
-                    Tried my best to ensure it is historically accurate, but I'm a Software Engineer, not a historian. ¯\_(ツ)_/¯
-                    So every border says where it comes from and how sure it is.</p>
+                    This started as a small fun project I felt like doing after reading some modern Ming-dynasty novel, so I wanted to create a period-acurate, detailed
+                    map of China and its neighbours throughout history. It has since grown to six maps in eight languages, covering all major historical areas of the world.
+                    I tried my best to ensure it is historically accurate, but I'm a Software Engineer, not a historian ¯\_(ツ)_/¯
+                    There are sources citing where every border comes from and how sure it is, so use this as a reference but prefer
+                    checking the sources when you write an essay using this (you know, like Wikipedia).</p>
                 <div class="free-pill-row">
                     <span class="free-pill">📜 9500 BCE → present</span>
                     <span class="free-pill">🗺️ 2,400+ states and peoples</span>
                     <span class="free-pill">👑 12,000+ reigns</span>
+                    <span class="free-pill">🔬 Accurate borders with sources</span>
                     <span class="free-pill">🌐 8 languages</span>
-                    <span class="free-pill">🔍 Zoom to the day</span>
+                    <span class="free-pill">🔍 Detailed to the day</span>
                     <span class="free-pill">🈚 No dependencies</span>
                 </div>
             </div>
@@ -397,31 +404,31 @@
                 <div class="col-md-6 col-12">
                     <div class="gallery-item">
                         <img src="../resources/images/the-wheel-mideast.jpg" alt="1180: the Ayyubids of Saladin, Jerusalem, Rum and the Abbasids" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
-                        <div class="map-caption"><a href="the-wheel/map.html?r=mideast&amp;lang=en">Middle East →</a><p>Greece to the Indus and Sudan to the Caspian, from Göbekli Tepe around 9500 BCE through Sumer, Persia and the caliphates to today.</p></div>
+                        <div class="map-caption"><a href="the-wheel/map.html?r=mideast&amp;lang=en">The Roots of the Middle East →</a><p>Greece to the Indus and Sudan to the Caspian, from Göbekli Tepe around 9500 BCE through Sumer, Persia and the caliphates to today.</p></div>
                     </div>
                 </div>
                 <div class="col-md-6 col-12">
                     <div class="gallery-item">
                         <img src="../resources/images/the-wheel-europe.jpg" alt="1360: the Hundred Years' War, the Golden Horde and the Holy Roman Empire" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
-                        <div class="map-caption"><a href="the-wheel/map.html?r=europe&amp;lang=en">Europe →</a><p>Iceland to the Urals with the Mediterranean, from 7000 BCE. City-states, the lands of the Holy Roman Empire, and both world wars with their occupied territories.</p></div>
+                        <div class="map-caption"><a href="the-wheel/map.html?r=europe&amp;lang=en">Ancient and Modern Europe →</a><p>Iceland to the Urals with the Mediterranean, from 7000 BCE. City-states, the lands of the Holy Roman Empire, and both world wars with their occupied territories.</p></div>
                     </div>
                 </div>
                 <div class="col-md-6 col-12">
                     <div class="gallery-item">
                         <img src="../resources/images/the-wheel-india.jpg" alt="1760: Marathas, Durrani, Bengal, Konbaung and the Qing" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
-                        <div class="map-caption"><a href="the-wheel/map.html?r=india&amp;lang=en">India and South-East Asia →</a><p>The Indus to New Guinea, from 7000 BCE: the Indus civilisation, Mauryas and Guptas, Angkor, Srivijaya and Majapahit, the Mughals, the colonial powers and independence.</p></div>
+                        <div class="map-caption"><a href="the-wheel/map.html?r=india&amp;lang=en">Historical India and South-East Asia →</a><p>The Indus to New Guinea, from 7000 BCE: the Indus civilisation, Mauryas and Guptas, Angkor, Srivijaya and Majapahit, the Mughals, the colonial powers and independence.</p></div>
                     </div>
                 </div>
                 <div class="col-md-6 col-12">
                     <div class="gallery-item">
                         <img src="../resources/images/the-wheel-africa.jpg" alt="1880: Africa on the eve of the colonial partition" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
-                        <div class="map-caption"><a href="the-wheel/map.html?r=africa&amp;lang=en">Africa →</a><p>The whole continent with Arabia, from the green Sahara around 7500 BCE: Egypt and Kerma, Aksum, Mali, Great Zimbabwe, the Swahili coast, colonial rule and independence.</p></div>
+                        <div class="map-caption"><a href="the-wheel/map.html?r=africa&amp;lang=en">Where it all started: Africa →</a><p>The whole continent with Arabia, from the green Sahara around 7500 BCE: Egypt and Kerma, Aksum, Mali, Great Zimbabwe, the Swahili coast, colonial rule and independence.</p></div>
                     </div>
                 </div>
                 <div class="col-md-6 col-12">
                     <div class="gallery-item">
                         <img src="../resources/images/the-wheel-latam.jpg" alt="1500: Aztecs, Incas and their neighbours" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
-                        <div class="map-caption"><a href="the-wheel/map.html?r=latam&amp;lang=en">Latin America →</a><p>Mexico to Cape Horn, from Caral around 3500 BCE: Olmecs, Maya kingdoms, Aztecs and Incas, the Spanish and Portuguese empires, and the border wars after independence.</p></div>
+                        <div class="map-caption"><a href="the-wheel/map.html?r=latam&amp;lang=en">Jungles and Mountains of Latin America →</a><p>Mexico to Cape Horn, from Caral around 3500 BCE: Olmecs, Maya kingdoms, Aztecs and Incas, the Spanish and Portuguese empires, and the border wars after independence.</p></div>
                     </div>
                 </div>
             </div>
@@ -572,6 +579,29 @@
                         </ul>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap" id="sources">
+        <div class="container">
+            <div class="section-eyebrow mb-2">References</div>
+            <h2 class="display-5 fw-bold mb-4">Sources and purpose</h2>
+            <div class="req-table refs">
+                <div class="req-row"><span class="req-key">State borders</span><span class="req-val">First draft of the five newer maps: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria v0.2.2</a> (Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), with changes</span></div>
+                <div class="req-row"><span class="req-key">Geography</span><span class="req-val"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain): coasts, rivers, lakes, islands and modern provinces; <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>: districts of China</span></div>
+                <div class="req-row"><span class="req-key">China atlas</span><span class="req-val">Tan Qixiang (ed.), <a href="https://www.zgbk.com/ecph/words?SiteID=1&amp;ID=134351" target="_blank" rel="noopener"><i>The Historical Atlas of China</i> 中国历史地图集</a>, 8 volumes, 1982–1987</span></div>
+                <div class="req-row"><span class="req-key">Chronicles</span><span class="req-val"><i>Records of the Grand Historian</i>, <i>Book of Han</i>, the other standard histories and the <i>Zizhi Tongjian</i> (<a href="https://ctext.org/" target="_blank" rel="noopener">Chinese Text Project</a>), the <i>Ming Veritable Records</i>, the <i>Draft History of Qing</i>, and the Korean <i>Goryeosa</i> and <i>Samguk sagi</i> (<a href="https://db.history.go.kr/" target="_blank" rel="noopener">Korean History Database</a>)</span></div>
+                <div class="req-row"><span class="req-key">Modern works</span><span class="req-val"><i>The Cambridge History of China</i>; Ge Jianxiong (ed.), <i>Population History of China</i>; Bai Shouyi (ed.), <i>General History of China</i>; Du Jianmin, tables of China’s rulers and reigns; <a href="https://sites.fas.harvard.edu/~chgis/" target="_blank" rel="noopener">China Historical GIS</a>; Xia–Shang–Zhou Chronology Project</span></div>
+                <div class="req-row"><span class="req-key">Encyclopedias</span><span class="req-val"><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> (mainly English; also Chinese and Japanese) for most corrections, rulers and texts; <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> for some names and rulers</span></div>
+                <div class="req-row"><span class="req-key">Full list</span><span class="req-val">The “Sources” button on each map lists its numbered sources, 488 across the project</span></div>
+            </div>
+
+            <div class="honesty-note mt-4">
+                <i>No political meaning:</i> The Wheel is a historical project and nothing else. It takes no
+                side. Its borders, names, colours and stripes show what the sources report for a given moment;
+                they do not support or reject any claim, state or government. Land disputed today is described
+                in neutral terms, following the position of the United Nations.
             </div>
         </div>
     </section>
