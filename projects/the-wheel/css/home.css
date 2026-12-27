@@ -1,0 +1,87 @@
+/* ============ 总首页 (颜色、字体、按钮、弹窗沿用 style.css) ============ */
+html.home, html.home body { height:auto; overflow:visible; }
+.home body { min-height:100vh; display:flex; flex-direction:column; user-select:auto;
+  background:linear-gradient(#15130e, #101a22 170px, #101c26 48vh, #15130e 82vh); }
+.r-china   { --c:#a8452f; }
+.r-mideast { --c:#b98a35; }
+.r-europe  { --c:#4f7396; }
+.r-india   { --c:#5f8457; }
+.r-africa  { --c:#8f5a3c; }
+.r-latam   { --c:#7a5a86; }
+.home a:focus-visible, .home button:focus-visible, .home select:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+
+/* ---------- 标题 ---------- */
+.home header { display:flex; align-items:flex-start; gap:10px; padding:22px 32px 0; z-index:2; }
+.home header > div { flex:1; min-width:0; }
+.home h1 { font-size:34px; line-height:1.2; letter-spacing:8px; color:var(--gold); }
+#intro { max-width:680px; margin-top:8px; font-size:14px; line-height:1.7; color:var(--txt-dim); text-wrap:pretty; }
+
+/* ---------- 世界地图 ---------- */
+main { flex:1; }
+#world { --fade:56px; overflow:hidden; margin-top:-44px; padding-top:12px;                /* 上缘伸到引言之下, 四边淡出 */
+  -webkit-mask:linear-gradient(transparent 0, #000 var(--fade), #000 95%, transparent); mask:linear-gradient(transparent 0, #000 var(--fade), #000 95%, transparent); }
+#world svg { display:block; width:100%; height:clamp(200px, min(54vw, calc(100vh - 438px)), 900px); overflow:visible; }
+.grid  { fill:none; stroke:#c9a227; stroke-opacity:.09; stroke-width:.6; }
+.shore { fill:none; stroke:#5d8296; stroke-opacity:.1; stroke-linejoin:round; }
+.rest  { fill:#2a2820; stroke:#4a4433; stroke-width:.5; fill-rule:evenodd; }
+.area path { fill:var(--c); fill-opacity:.72; fill-rule:evenodd; stroke:#15130e; stroke-width:.9; stroke-linejoin:round; transition:fill-opacity .2s; }
+.chosen .area path { fill-opacity:.4; }
+.area.lit path { fill-opacity:1; stroke:var(--paper); }
+.frame { fill:none; stroke:var(--paper); stroke-width:1.1; stroke-dasharray:5 4; opacity:0; pointer-events:none; transition:opacity .2s; }
+.frame.lit { opacity:.85; }
+.name { fill:#fff; stroke:rgba(0,0,0,.7); stroke-width:2.6px; paint-order:stroke; font-weight:700; font-size:13.5px;
+  text-anchor:middle; dominant-baseline:middle; pointer-events:none; transition:opacity .2s; }
+.chosen .name:not(.lit) { opacity:.45; }
+#hint { padding:6px 32px 0; text-align:center; font-size:12px; line-height:1.6; color:#8d8168; text-wrap:balance; }
+
+/* ---------- 六张图: 每行一图, 时间条共用一把尺 (时间不随文字方向翻转) ---------- */
+#maps { max-width:1500px; margin:0 auto; padding:10px 32px 0; }
+#maps ul { list-style:none; border-bottom:1px solid var(--line); }
+#maps li { border-top:1px solid rgba(201,162,39,.16); }
+#maps li a, .scale { display:grid; align-items:center; column-gap:22px; padding:0 8px;
+  grid-template-columns:minmax(200px,1.2fr) minmax(190px,1.3fr) 3fr minmax(88px,auto) minmax(92px,auto); }
+#maps li a { min-height:42px; color:inherit; text-decoration:none; transition:background .15s; }
+#maps li.lit a { background:rgba(201,162,39,.1); }
+#maps b { position:relative; padding-inline-start:20px; font-size:16.5px; line-height:1.2; color:var(--paper); }
+#maps b::before { content:''; position:absolute; inset-inline-start:0; top:calc(.6em - 5px); width:10px; height:10px; border-radius:50%; background:var(--c); box-shadow:0 0 0 1px rgba(255,255,255,.3); }
+#maps li.lit b { color:var(--gold); }
+.where { font-size:12.5px; line-height:1.35; color:var(--txt-dim); }
+.span  { position:relative; direction:ltr; align-self:stretch; }
+.scale .span { grid-column:3; height:18px; font-size:10.5px; color:#8d8168; }
+.scale i { position:absolute; transform:translateX(-50%); white-space:nowrap; font-style:normal; unicode-bidi:plaintext; }
+#maps li .span i { position:absolute; top:0; bottom:0; width:1px; background:rgba(201,162,39,.13); }
+.span u { position:absolute; right:0; bottom:10px; height:5px; border-radius:3px; background:linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent), var(--c)); }
+.span em { position:absolute; bottom:18px; font-style:normal; font-size:11.5px; line-height:1; color:var(--txt); white-space:nowrap; unicode-bidi:plaintext; }
+.count { font-size:13px; color:var(--txt); font-variant-numeric:tabular-nums; }
+.prep  { font-size:12px; color:var(--gold); font-style:italic; }
+:lang(zh) .prep, :lang(ar) .prep { font-style:normal; }
+
+/* ---------- 页脚、来源 ---------- */
+#credits { padding:14px 32px 18px; text-align:center; font-size:11.5px; line-height:1.7; color:#8d8168; }
+#credits a, #sources .note a { color:var(--txt-dim); }
+#credits button { background:none; border:none; font-size:inherit; color:var(--gold); text-decoration:underline; }
+#sources { margin:auto; max-width:none; border:none; background:none; color:inherit; }
+#sources::backdrop { background:rgba(0,0,0,.65); }
+
+@media (max-width:900px) {
+  .home header { flex-wrap:wrap; padding:14px 16px 0; }
+  .home header > div { order:3; flex-basis:100%; }
+  #lang { margin-inline-start:auto; }
+  .home h1 { font-size:27px; letter-spacing:4px; }
+  #intro { font-size:13px; }
+  #world { --fade:20px; margin-top:0; padding-top:6px; }
+  #world svg { height:52vw; }
+  #hint, #maps, #credits { padding-inline:16px; }
+  /* 每图三行: 名称与政权数, 范围与状态, 时间条 */
+  #maps li a { grid-template-columns:1fr auto; row-gap:3px; padding:11px 2px 9px; }
+  #maps li .span { grid-column:1/-1; grid-row:3; height:32px; }
+  .count, .prep { text-align:end; }
+  .prep { grid-column:2; grid-row:2; }
+  .count { grid-column:2; grid-row:1; }
+  .scale { display:none; }
+  .span u { bottom:4px; } .span em { bottom:13px; }
+}
+@media (max-width:600px) {                 /* 手机: 地图裁去两侧大洋, 图名加大 */
+  #world svg { height:58vw; }
+  .name { font-size:18px; stroke-width:3.5px; }
+}

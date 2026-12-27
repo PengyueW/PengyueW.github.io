@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wheel · Historical Borders Through Time — Pengyue Wang</title>
+    <meta name="description" content="Six historical maps in one dependency-free static site: drag a timeline from the first farmers to today and watch states, empires and peoples rise and fall across the world.">
+    <link href="../bootstrap.min.css" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico?">
+    <script src="../bootstrap.bundle.min.js"></script>
+    <style>
+        :root {
+            --hm-red-1: #7f1d1d;
+            --hm-gold-1: #b8860b;
+            --hm-gold-2: #e8c766;
+            --hm-glow: rgba(232, 199, 102, 0.28);
+        }
+
+        body {
+            background-color: #0b0908;
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .navbar {
+            z-index: 1000;
+            font-family: "Cabin Sketch", cursive;
+            background: rgba(11, 9, 8, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-brand, .nav-link { padding: 10px 15px !important; }
+
+        /* ---------- Hero ---------- */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 140px 20px 80px;
+            background:
+                radial-gradient(circle at 50% 18%, var(--hm-glow), transparent 45%),
+                linear-gradient(180deg, #0b0908 0%, #1a1310 55%, #0b0908 100%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(232,199,102,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(232,199,102,0.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.9), transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.9), transparent 70%);
+        }
+
+        .hero-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 760px;
+        }
+
+        .app-icon {
+            font-size: 5.5rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 20px 40px var(--hm-glow));
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .eyebrow-pill {
+            display: inline-block;
+            background: rgba(232,199,102,0.12);
+            border: 1px solid rgba(232,199,102,0.35);
+            color: var(--hm-gold-2);
+            border-radius: 999px;
+            padding: 6px 18px;
+            font-size: .8rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .hero-inner h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            margin-bottom: 6px;
+        }
+
+        .hero-inner h1 .cn {
+            font-size: 2rem;
+            display: block;
+            color: rgba(255,255,255,0.55);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 36px;
+        }
+
+        .btn-launch {
+            background: linear-gradient(135deg, var(--hm-red-1), var(--hm-gold-1));
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.15rem;
+            padding: 16px 44px;
+            border-radius: 14px;
+            box-shadow: 0 14px 34px rgba(184,134,11,0.4);
+            transition: transform .25s ease, box-shadow .25s ease;
+            display: inline-block;
+        }
+
+        .btn-launch:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 42px rgba(184,134,11,0.55);
+            color: white;
+        }
+
+        .launch-meta {
+            margin-top: 14px;
+            color: rgba(255,255,255,0.5);
+            font-size: .9rem;
+        }
+
+        /* ---------- Sections ---------- */
+        .section-wrap { padding: 100px 0; }
+
+        .section-eyebrow {
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            font-size: .8rem;
+            color: var(--hm-gold-2);
+            font-weight: 600;
+        }
+
+        .free-banner {
+            background: linear-gradient(135deg, rgba(127,29,29,0.22), rgba(232,199,102,0.08));
+            border: 1px solid rgba(232,199,102,0.25);
+            border-radius: 22px;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .free-pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
+
+        .free-pill {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 999px;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: .95rem;
+        }
+
+        /* ---------- Gallery ---------- */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: rgba(232, 199, 102, 0.4);
+            box-shadow: 0 12px 30px rgba(232, 199, 102, 0.15);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+        }
+
+        .map-caption { padding: 18px 22px 20px; }
+        .map-caption a { color: var(--hm-gold-2); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+        .map-caption a:hover { text-decoration: underline; }
+        .map-caption p { color: rgba(255,255,255,0.6); font-size: .92rem; margin: 6px 0 0; }
+
+        .custom-modal-dark {
+            background-color: rgba(11, 9, 8, 0.96) !important;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+
+        .custom-modal-dark .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* ---------- Features ---------- */
+        .feature-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 28px;
+            height: 100%;
+            transition: all .3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(232,199,102,0.4);
+            transform: translateY(-6px);
+            background: rgba(232,199,102,0.06);
+        }
+
+        .feature-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+        .feature-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+        .feature-desc { color: rgba(255,255,255,0.6); font-size: .92rem; }
+
+        .req-table {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 10px 30px;
+        }
+
+        .req-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .req-row:last-child { border-bottom: none; }
+        .req-key { color: rgba(255,255,255,0.5); }
+        .req-val { font-weight: 600; text-align: right; }
+
+        .honesty-note {
+            border-left: 3px solid var(--hm-gold-2);
+            padding: 18px 24px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 0 14px 14px 0;
+            color: rgba(255,255,255,0.7);
+            font-size: .95rem;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: .85rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        footer a { color: rgba(255,255,255,0.6); }
+
+        @media (max-width: 576px) {
+            .hero-inner h1 { font-size: 2.1rem; }
+            .hero-inner h1 .cn { font-size: 1.5rem; }
+        }
+        /* ---------- Source & process ---------- */
+        .source-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            padding: 34px;
+            height: 100%;
+        }
+
+        .source-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+        .source-card p { color: rgba(255,255,255,0.65); font-size: .95rem; }
+
+        .role-list { list-style: none; padding-left: 0; margin: 0; }
+        .role-list li {
+            padding: 9px 0 9px 26px;
+            position: relative;
+            color: rgba(255,255,255,0.72);
+            font-size: .95rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .role-list li:last-child { border-bottom: none; }
+        .role-list li::before {
+            content: "\25B8";
+            position: absolute;
+            left: 4px;
+            color: var(--hm-gold-2);
+        }
+
+        .btn-source {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--hm-red-1), var(--hm-gold-1));
+            border: none;
+            border-radius: 10px;
+            padding: 11px 22px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+            transition: transform .25s ease, filter .25s ease;
+        }
+
+        .btn-source:hover { transform: translateY(-2px); filter: brightness(1.15); color: white; }
+
+        code {
+            background: rgba(255,255,255,0.08);
+            padding: 2px 7px;
+            border-radius: 5px;
+            color: var(--hm-gold-2);
+            font-size: .88em;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">Pengyue Wang / 王鹏越</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../index.html#about">About</a></li>
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-inner">
+            <div class="app-icon">🌍</div>
+            <h1>The Wheel<span class="cn">Historical borders through time</span></h1>
+            <div class="eyebrow-pill">Zero-dependency static site</div>
+            <p class="hero-tagline">Drag a timeline from the first farmers to today and watch states, empires and peoples rise, contract, and fall in place, on six maps from Cape Horn to Japan.</p>
+
+            <a href="the-wheel/index.html" class="btn-launch">🗺️ Launch the Maps</a>
+            <div class="launch-meta">No install &nbsp;·&nbsp; No build step &nbsp;·&nbsp; Runs entirely in the browser</div>
+        </div>
+    </section>
+
+    <section class="section-wrap">
+        <div class="container">
+            <div class="free-banner">
+                <h2 class="fw-bold mb-2">From one map of China to the whole world</h2>
+                <p class="lead mb-0" style="color: rgba(255,255,255,0.75);">
+                    This started as a small fun project I felt like doing after reading some modern Ming-dynasty novel:
+                    one map of China and its neighbours, in Chinese only. It has since grown to six maps in eight languages.
+                    Tried my best to ensure it is historically accurate, but I'm a Software Engineer, not a historian. ¯\_(ツ)_/¯
+                    So every border says where it comes from and how sure it is.</p>
+                <div class="free-pill-row">
+                    <span class="free-pill">📜 9500 BCE → present</span>
+                    <span class="free-pill">🗺️ 2,400+ states and peoples</span>
+                    <span class="free-pill">👑 12,000+ reigns</span>
+                    <span class="free-pill">🌐 8 languages</span>
+                    <span class="free-pill">🔍 Zoom to the day</span>
+                    <span class="free-pill">🈚 No dependencies</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap pb-2">
+        <div class="container">
+            <div class="section-eyebrow mb-2">The maps</div>
+            <h2 class="display-5 fw-bold mb-4">Six regions, one timeline</h2>
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="gallery-item">
+                        <img src="../resources/images/the-wheel-home.jpg" alt="The home screen: a world map with six regions to choose from, each with its own time range" class="img-fluid gallery-img" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                    </div>
+                </div>
+                <div class="col-md-6 col-12">
+                    <div class="gallery-item">
+                        <img src="../resources/images/the-wheel-china.jpg" alt="1142: Southern Song, Jurchen Jin, Western Xia and Dali" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <div class="map-caption"><a href="the-wheel/map.html?r=china&amp;lang=en">华夏五千年 · Five Thousand Years of China →</a><p>China, Japan, Korea and Mongolia, from 8000 BCE. Centred on the successive Central Plains dynasties, with the Xiongnu, Göktürks, Tibet, Liao, Jin and the Mongol Empire wherever they coexisted. From 1840 to 1951 the borders move district by district.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12">
+                    <div class="gallery-item">
+                        <img src="../resources/images/the-wheel-mideast.jpg" alt="1180: the Ayyubids of Saladin, Jerusalem, Rum and the Abbasids" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <div class="map-caption"><a href="the-wheel/map.html?r=mideast&amp;lang=en">Middle East →</a><p>Greece to the Indus and Sudan to the Caspian, from Göbekli Tepe around 9500 BCE through Sumer, Persia and the caliphates to today.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12">
+                    <div class="gallery-item">
+                        <img src="../resources/images/the-wheel-europe.jpg" alt="1360: the Hundred Years' War, the Golden Horde and the Holy Roman Empire" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <div class="map-caption"><a href="the-wheel/map.html?r=europe&amp;lang=en">Europe →</a><p>Iceland to the Urals with the Mediterranean, from 7000 BCE. City-states, the lands of the Holy Roman Empire, and both world wars with their occupied territories.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12">
+                    <div class="gallery-item">
+                        <img src="../resources/images/the-wheel-india.jpg" alt="1760: Marathas, Durrani, Bengal, Konbaung and the Qing" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <div class="map-caption"><a href="the-wheel/map.html?r=india&amp;lang=en">India and South-East Asia →</a><p>The Indus to New Guinea, from 7000 BCE: the Indus civilisation, Mauryas and Guptas, Angkor, Srivijaya and Majapahit, the Mughals, the colonial powers and independence.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12">
+                    <div class="gallery-item">
+                        <img src="../resources/images/the-wheel-africa.jpg" alt="1880: Africa on the eve of the colonial partition" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <div class="map-caption"><a href="the-wheel/map.html?r=africa&amp;lang=en">Africa →</a><p>The whole continent with Arabia, from the green Sahara around 7500 BCE: Egypt and Kerma, Aksum, Mali, Great Zimbabwe, the Swahili coast, colonial rule and independence.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12">
+                    <div class="gallery-item">
+                        <img src="../resources/images/the-wheel-latam.jpg" alt="1500: Aztecs, Incas and their neighbours" class="img-fluid gallery-img" loading="lazy" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <div class="map-caption"><a href="the-wheel/map.html?r=latam&amp;lang=en">Latin America →</a><p>Mexico to Cape Horn, from Caral around 3500 BCE: Olmecs, Maya kingdoms, Aztecs and Incas, the Spanish and Portuguese empires, and the border wars after independence.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap" style="background: rgba(255,255,255,0.015); padding-top: 60px;">
+        <div class="container">
+            <div class="section-eyebrow mb-2">What it does</div>
+            <h2 class="display-5 fw-bold mb-3">A timeline that redraws the whole map</h2>
+            <p class="lead mb-5" style="color: rgba(255,255,255,0.7); max-width: 720px;">
+                Hold the timeline down for about 0.6 seconds and it zooms in around the
+                current instant; keep holding and it drills all the way down to individual
+                days, so you can stop on 9 February 1234 and watch the Jin dynasty's last
+                emperor reign for half a day before Caizhou falls.
+            </p>
+
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="feature-icon">🎨</span>
+                        <div class="feature-title">Territory blocks</div>
+                        <div class="feature-desc">Every coexisting state gets its own colour with its name at the deepest point of its land; borders shift with real history (Han's Hexi corridor, the Song–Jin Huai River line, the partitions of Poland, the Scramble for Africa).</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="feature-icon">🧵</span>
+                        <div class="feature-title">Contested stripes</div>
+                        <div class="feature-desc">Regions fought over, occupied, or of disputed allegiance render as diagonal stripes in the colours of all sides: Mongol–Song Sichuan, Qing vs. the Taiping, occupied Europe in 1942. Areas disputed today also get a dashed outline.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="feature-icon">🔎</span>
+                        <div class="feature-title">Graded borders</div>
+                        <div class="feature-desc">Every shape carries its sources and a grade: A for a treaty or survey, B for two sources that agree, C for one source, D for a reconstruction from sites and texts, drawn dashed and faded.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="feature-icon">🪄</span>
+                        <div class="feature-title">Automatic border refinement</div>
+                        <div class="feature-desc">Shapes are settled on a fine grid so that nothing overlaps by accident, gaps between neighbours are stitched, coastlines are clipped to real Natural Earth geography, and both sides of a border are smoothed into exactly the same line.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="feature-icon">👑</span>
+                        <div class="feature-title">Reigning rulers panel</div>
+                        <div class="feature-desc">A draggable side panel lists the rulers in office at the current instant: name, regnal year, birth and death, predecessor and successor, with temple, posthumous and era names where they exist, and a generated seal-style avatar.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="feature-icon">📊</span>
+                        <div class="feature-title">State detail cards</div>
+                        <div class="feature-desc">Click any territory for its capital, founder, downfall, population over time where figures exist, a summary, the evidence for the border shown, and its sources.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="feature-icon">🏝️</span>
+                        <div class="feature-title">Islands with their own history</div>
+                        <div class="feature-desc">Islands have their own record of who held them and when, and are drawn from their real coastline, so none is half coloured by accident.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="feature-icon">🌐</span>
+                        <div class="feature-title">Eight languages</div>
+                        <div class="feature-desc">Simplified and Traditional Chinese, English, German, French, Spanish, Russian and Arabic, with the panels mirrored for right-to-left reading.</div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="feature-icon">▶️</span>
+                        <div class="feature-title">Playback &amp; navigation</div>
+                        <div class="feature-desc">Auto-advance the timeline at three speeds; space bar to pause, arrow keys to nudge by a step, scroll to zoom the map, drag to pan.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="honesty-note mt-5">
+                <i>On accuracy:</i> most states before about 1700 never had a surveyed border, so the shapes are
+                illustrative, not scholarship. The first draft of the five newer maps comes from the open dataset
+                Cliopatria; corrections, missing states, rulers and texts were worked out mainly from encyclopedia
+                articles and tested against well over 2,000 dated facts of the kind "who held this city in this year".
+                No native speaker has reviewed the translations yet. Some of the newest lines are still in English
+                in the Spanish, Russian and Arabic versions. Found a mistake? Tell me, or correct it in the repository.
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Under the hood</div>
+            <h2 class="display-5 fw-bold mb-4">Stack</h2>
+            <div class="req-table">
+                <div class="req-row"><span class="req-key">Dependencies</span><span class="req-val">None: vanilla HTML/CSS/JS</span></div>
+                <div class="req-row"><span class="req-key">Build step</span><span class="req-val">None: open index.html directly, or serve statically</span></div>
+                <div class="req-row"><span class="req-key">Rendering</span><span class="req-val">Own border engine and projections, SVG map, canvas timeline, no map library</span></div>
+                <div class="req-row"><span class="req-key">Basemap</span><span class="req-val">Natural Earth coastlines, rivers and lakes, 1:50m, islands 1:10m (public domain)</span></div>
+                <div class="req-row"><span class="req-key">Base data</span><span class="req-val">Cliopatria v0.2.2 (CC BY 4.0), with changes; 480+ numbered sources</span></div>
+                <div class="req-row"><span class="req-key">Languages</span><span class="req-val">Eight: 简体中文, 繁體中文, English, Deutsch, Français, Español, Русский, العربية</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrap" style="background: rgba(255,255,255,0.015);">
+        <div class="container">
+            <div class="section-eyebrow mb-2">Source &amp; process</div>
+            <h2 class="display-5 fw-bold mb-4">How this was built</h2>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="source-card">
+                        <h3>&lt;/&gt; Read the source</h3>
+                        <p>
+                            Everything the maps run on is in one public repository, and it is the same
+                            code the live version above serves. No build step, no bundler, no dependencies.
+                            The historical data lives in plain JavaScript files you can read and correct.
+                        </p>
+                        <p class="mb-4">
+                            <code>map.html</code> · <code>js/borders.js</code> · <code>js/engine.js</code> ·
+                            <code>regions/*.js</code> · <code>data/states/*.js</code> · <code>data/rulers/*.js</code> · <code>i18n/</code>
+                        </p>
+                        <a href="https://github.com/PengyueW/the-wheel" class="btn-source" target="_blank" rel="noopener">Browse source on GitHub →</a>
+                        <p class="mt-4 mb-0" style="font-size: .88rem; color: rgba(255,255,255,0.45);">
+                            Nothing else is needed: clone it, open <code>index.html</code>, and the maps run
+                            the same way the live version above does.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="source-card">
+                        <h3>🤝 Built with Claude, directed by me</h3>
+                        <p>
+                            I used Claude as an implementation assistant throughout: boilerplate
+                            generation, unit-test scaffolding, accelerated front-end visuals, and for
+                            the world maps also compiling, checking and translating the historical data.
+                            The engineering judgement is mine.
+                        </p>
+                        <ul class="role-list">
+                            <li>I conceptualised the architecture, the zero-dependency constraint, the keyframe-and-interpolate model for shifting borders, and the separation of historical data from the rendering engine.</li>
+                            <li>I peer-reviewed the code and the historical data, and corrected the territory and dating claims against the atlases and chronologies cited in the Sources panel.</li>
+                            <li>I debugged the inconsistencies and functional flaws: seams between neighbouring polities, coastline clipping against Natural Earth geography, timeline zoom behaviour, and centroid label placement.</li>
+                            <li>I guided Claude throughout, deciding which periods and features to build next and how each should behave.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <a href="../projects.html">← Back to all projects</a>
+        <div class="mt-2">&copy; <span id="year"></span> Pengyue Wang.</div>
+    </footer>
+
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content custom-modal-dark">
+                <div class="modal-header">
+                    <h5 class="modal-title text-white" id="galleryModalLabel">Screenshot Preview</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-2 text-center">
+                    <img src="" id="modalTargetImage" class="img-fluid rounded shadow" alt="Zoomed Screenshot">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const galleryModal = document.getElementById('galleryModal');
+        if (galleryModal) {
+            galleryModal.addEventListener('show.bs.modal', function (event) {
+                const triggerImg = event.relatedTarget;
+                const sourceSrc = triggerImg.getAttribute('src');
+                const sourceAlt = triggerImg.getAttribute('alt');
+
+                const targetImg = galleryModal.querySelector('#modalTargetImage');
+                const targetLabel = galleryModal.querySelector('#galleryModalLabel');
+
+                targetImg.src = sourceSrc;
+                targetLabel.textContent = sourceAlt || "Screenshot Preview";
+            });
+        }
+    </script>
+</body>
+</html>

@@ -12,7 +12,7 @@ Bootstrap. Clone it and open `index.html`, or serve the directory with anything 
 |---|---|
 | `index.html` | Landing page — about, selected work, contact |
 | `projects.html` | Every project, each linking to its own page and to its source |
-| `projects/` | One page per project, plus the shipped installers and the China Map live demo |
+| `projects/` | One page per project, plus the shipped installers and the live version of The Wheel |
 | [`source/`](source) | **The complete source code for every project on the site** |
 | `tools/` | Small self-contained browser tools and games |
 | `resources/` | Images, icons, fonts and textures used by the pages |
@@ -27,7 +27,7 @@ screenshot of something you cannot read.
 | **Continuum** — native macOS control center (Swift/SwiftUI + a Python scanning engine) | [`continuum`](https://github.com/PengyueW/continuum) | [Page](https://wpygg4125.github.io/projects/continuum.html) |
 | **World Brief** — local-first world news reader, ~700 feeds from 197 nations (Python/FastAPI, vanilla JS, Kotlin) | [`world-brief`](https://github.com/PengyueW/world-brief) | [Page](https://wpygg4125.github.io/projects/world-brief.html) |
 | **Composer-Conditioned Music Generation** — a decoder-only transformer trained from scratch on 68 composers (PyTorch) | [`source/music-ml`](source/music-ml) | [Page](https://wpygg4125.github.io/projects/music-ml.html) |
-| **华夏五千年 · Historical Territories Timeline Map** — zero-dependency historical map, 8000 BCE to today | [`source/china-map`](source/china-map) | [Page](https://wpygg4125.github.io/projects/china-map.html) · [Live](https://wpygg4125.github.io/projects/china-map/index.html) |
+| **The Wheel** — six zero-dependency historical maps on one timeline, from the first farmers to today, in eight languages | [`the-wheel`](https://github.com/PengyueW/the-wheel) | [Page](https://wpygg4125.github.io/projects/the-wheel.html) · [Live](https://wpygg4125.github.io/projects/the-wheel/index.html) |
 
 ## How these were built
 
@@ -43,7 +43,7 @@ visual work, and the routine implementation that follows once a design is settle
 - **Conceptualised the architecture** — the module boundaries, the data models, and the
   constraints each project is built around: Continuum's feature-kit split and its privileged-task
   and safety boundaries, World Brief's local-first pipeline with no external AI service anywhere
-  in it, the music model's tokenisation and conditioning scheme, the China Map's zero-dependency
+  in it, the music model's tokenisation and conditioning scheme, The Wheel's zero-dependency
   keyframe-and-interpolate design.
 - **Peer-reviewed the code** that came back, reworking or rejecting what did not fit the design.
 - **Debugged the inconsistencies and functional flaws** — the permission edge cases, the
@@ -54,7 +54,7 @@ visual work, and the routine implementation that follows once a design is settle
 
 The division of labour on each particular code base is described in that project's own README:
 [Continuum](https://github.com/PengyueW/continuum) · [World Brief](https://github.com/PengyueW/world-brief) ·
-[Music ML](source/music-ml/README.md) · [China Map](source/china-map/README.md).
+[Music ML](source/music-ml/README.md) · [The Wheel](https://github.com/PengyueW/the-wheel).
 
 ## Contact
 

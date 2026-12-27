@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>·</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏯</text></svg>">
+</head>
+<body>
+<!-- 界面文字见 i18n/<语言>/ui.js: data-t 为文字的键, data-tip 为提示的键 -->
+
+<!-- 地图 -->
+<div id="map"></div>
+
+<!-- 顶栏 -->
+<header id="topbar">
+  <a class="tbtn" id="home" href="index.html" data-tip="home.backTip"><b>⌂</b><span data-t="home.back"></span></a>
+  <div id="brand"><b></b><span></span></div>
+  <div id="datebox">
+    <div id="bigdate">—</div>
+    <div id="eraline">—</div>
+  </div>
+  <div id="loading" data-t="loading" hidden></div>
+  <div class="spacer"></div>
+  <select class="tbtn" id="lang" data-tip="language"></select>
+  <button class="tbtn" id="helpbtn" data-tip="btn.help"><span data-t="btn.help"></span><i>?</i></button>
+  <button class="tbtn" id="srcbtn" data-tip="btn.sources"><span data-t="btn.sources"></span><i>§</i></button>
+</header>
+
+<!-- 浮动面板 (帝王/政权) -->
+<aside class="panel" id="panel"></aside>
+
+<!-- 政权详情卡 -->
+<aside class="card" id="card"></aside>
+
+<!-- 时间轴 -->
+<footer id="timeline">
+  <div id="tl-top">
+    <button id="playbtn" data-tip="tl.play">▶</button>
+    <select id="speed" data-tip="tl.speed">
+      <option value="0.3" data-t="tl.slow"></option>
+      <option value="1" data-t="tl.normal" selected></option>
+      <option value="3" data-t="tl.fast"></option>
+    </select>
+    <div id="tl-zoom">
+      <button id="tl-in" data-tip="tl.inTip">＋ <span data-t="tl.in"></span></button>
+      <button id="tl-out" data-tip="tl.outTip">－ <span data-t="tl.out"></span></button>
+      <button id="tl-reset" data-tip="tl.allTip" data-t="tl.all"></button>
+      <span id="tl-range"></span>
+    </div>
+    <span id="tl-hint" data-t="tl.hint"></span>
+  </div>
+  <div id="tl-track">
+    <canvas id="tl-canvas"></canvas>
+    <div id="tl-thumb"></div>
+  </div>
+</footer>
+
+<!-- 来源弹窗、帮助弹窗 -->
+<div class="modal" id="modal"></div>
+<div class="modal" id="helpmodal"></div>
+
+<!-- 语言 → 分区设置 → 该分区的译文与数据 (REGION.scripts) → 引擎 -->
+<script src="js/i18n.js"></script>
+<script>
+I18N.start();
+I18N.load(['i18n/'+I18N.lang+'/ui.js','regions/'+I18N.region+'.js'],function(){
+  I18N.load(I18N.files(REGION,I18N.lang).concat(REGION.scripts,'js/borders.js','js/engine.js'));
+});
+</script>
+</body>
+</html>

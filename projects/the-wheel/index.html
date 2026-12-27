@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" class="home">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wheel</title>
+<!-- 早先的网址 (index.html?t=1405、#1405) 直达中国图 -->
+<script>
+if(/[?&](r|t|s)=/.test(location.search)||/^#-?\d/.test(location.hash)) location.replace('map.html'+location.search+location.hash);
+</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏯</text></svg>">
+</head>
+<body>
+<!-- 界面文字见 i18n/<语言>/ui.js: data-t 为文字的键 -->
+<header>
+  <div>
+    <h1 data-t="home.title"></h1>
+    <p id="intro" data-t="home.intro"></p>
+  </div>
+  <select class="tbtn" id="lang"></select>
+  <button class="tbtn" id="srcbtn" data-t="btn.sources"></button>
+</header>
+
+<main>
+  <!-- 地图供点选; 键盘与读屏用下方的列表, 两者相互呼应, 故不重复读出 -->
+  <div id="world" aria-hidden="true"></div>
+  <p id="hint" data-t="home.hint"></p>
+  <nav id="maps"><div class="scale" aria-hidden="true"></div><ul></ul></nav>
+</main>
+
+<footer id="credits"></footer>
+<dialog id="sources"></dialog>
+
+<script src="js/i18n.js"></script>
+<script>
+// 各分区设置文件都写 window.REGION, 依次收下
+var REGIONS=[];
+Object.defineProperty(window,'REGION',{set:function(r){ REGIONS.push(r); }});
+I18N.start();
+I18N.load(['i18n/'+I18N.lang+'/ui.js'].concat(I18N.regions.map(function(id){ return 'regions/'+id+'.js'; }),'data/basemap/world.js','js/home.js'));
+</script>
+</body>
+</html>
