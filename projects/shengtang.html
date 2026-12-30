@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheng Tang · 盛唐 — Pengyue Wang</title>
+    <meta name="description" content="Read Chinese poetry and prose, look up unfamiliar words and practise writing lines from memory. Keep your progress on your own device.">
+    <link href="../bootstrap.min.css" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico?">
+    <script src="../bootstrap.bundle.min.js" defer></script>
+    <style>
+        body {
+            margin: 0;
+            background: #100c0b;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .navbar {
+            background: rgba(16, 12, 11, .86);
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+            backdrop-filter: blur(10px);
+            font-family: "Cabin Sketch", cursive;
+        }
+
+        .navbar-brand, .nav-link { padding: 10px 15px !important; }
+
+        .hero {
+            padding: clamp(120px, 16vw, 176px) 0 72px;
+            background: radial-gradient(ellipse at top, #653524 0%, #261712 47%, #100c0b 78%);
+        }
+
+        .hero-icon {
+            border-radius: 24px;
+            box-shadow: 0 12px 42px rgba(0, 0, 0, .35);
+        }
+
+        .hero p { max-width: 680px; }
+        .copy { color: #d1beb5; }
+        .section-wrap { padding: 56px 0; }
+        .accent { color: #efb67d; }
+
+        .screenshot {
+            display: block;
+            overflow: hidden;
+            color: inherit;
+            text-decoration: none;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 16px;
+        }
+
+        .screenshot:hover, .screenshot:focus-visible { border-color: #efb67d; }
+        .screenshot img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; background: #19110e; }
+        .screenshot span { display: block; padding: 12px 16px; }
+        .run-panel { background: #221713; border: 1px solid #61422f; border-radius: 18px; }
+        .run-panel pre { color: #fff; background: #100c0b; border-radius: 10px; }
+        footer { border-top: 1px solid rgba(255, 255, 255, .1); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">Pengyue Wang / 王鹏越</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../index.html#about">About</a></li>
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item fs-2 px-2"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero text-center">
+            <div class="container">
+                <img class="hero-icon mb-4" src="../resources/images/shengtang-icon.png" width="104" height="104" alt="">
+                <h1 class="display-3 fw-bold mb-3">Sheng Tang · <span class="accent" lang="zh-Hans">盛唐</span></h1>
+                <p class="lead copy mx-auto mb-4">Read a Chinese poem, tap a word you don’t know, then see how much of the poem you can write from memory. I built Sheng Tang to put those three things in one place.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="#run" class="btn btn-warning btn-lg">Run it locally</a>
+                    <a href="https://github.com/PengyueW/shengtang" class="btn btn-outline-light btn-lg">Source on GitHub</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="section-wrap pt-4">
+            <div class="container">
+                <h2 class="display-6 fw-bold mb-4">Read, look it up, write it back</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <h3 class="h5 fw-bold">Find something to read</h3>
+                        <p class="copy mb-0">Browse by dynasty and author, or search the text. The library goes from the <i>Book of Songs</i> through Tang poetry, Song lyrics and Yuan verse to long-form prose.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="h5 fw-bold">Look up a word in place</h3>
+                        <p class="copy mb-0">Turn on annotations in settings and tap an underlined word for its pronunciation and meaning. Long works are split into sections you can read and practise one at a time.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="h5 fw-bold">Come back to what you missed</h3>
+                        <p class="copy mb-0">Start with ten questions a day, from choosing the next line to writing it from memory. Missed questions go into a review list. Favourites, settings and progress stay on your device.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-wrap pt-3">
+            <div class="container">
+                <h2 class="display-6 fw-bold mb-4">Screenshots</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <a class="screenshot" href="../resources/images/shengtang-desktop.png">
+                            <img src="../resources/images/shengtang-desktop.png" width="1366" height="1040" alt="The Sheng Tang home screen with an illustrated landscape and the daily reading and practice panels" loading="lazy">
+                            <span>Home and daily practice</span>
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a class="screenshot" href="../resources/images/shengtang-reading.png">
+                            <img src="../resources/images/shengtang-reading.png" width="390" height="844" alt="A poem open in the reader with underlined words and a pronunciation note" loading="lazy">
+                            <span>Reading with word notes</span>
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a class="screenshot" href="../resources/images/shengtang-quiz.png">
+                            <img src="../resources/images/shengtang-quiz.png" width="390" height="844" alt="The practice screen with a text field for writing a line from memory" loading="lazy">
+                            <span>Writing a line from memory</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-wrap pt-3" id="run">
+            <div class="container">
+                <div class="run-panel p-4 p-md-5">
+                    <h2 class="display-6 fw-bold mb-3">Run it locally</h2>
+                    <p class="copy">Clone the repository, then run these commands with Node.js 22.</p>
+                    <pre class="p-3"><code>npm ci
+npm start</code></pre>
+                    <p class="copy mb-3">Open <code>http://127.0.0.1:5173/</code> in your browser. For a portable copy, run <code>npm run build</code> and open <span lang="zh-Hans">盛唐.html</span> in the checkout. The build guide also covers macOS, Windows, Android and the installable web app.</p>
+                    <a class="accent" href="https://github.com/PengyueW/shengtang/blob/main/docs/构建与数据.md">Build guide →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-4">
+        <a class="accent" href="../projects.html">← Back to all projects</a>
+    </footer>
+</body>
+</html>
