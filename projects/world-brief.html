@@ -70,8 +70,10 @@
         }
 
         .app-icon {
-            font-size: 5.5rem;
-            margin-bottom: 20px;
+            width: 132px;
+            height: 132px;
+            border-radius: 29px;
+            margin-bottom: 24px;
             filter: drop-shadow(0 20px 40px var(--wb-glow));
             animation: float 5s ease-in-out infinite;
         }
@@ -372,12 +374,12 @@
     <section id="hero">
         <div class="hero-grid"></div>
         <div class="hero-inner">
-            <div class="app-icon">🌍</div>
+            <img src="world-brief/icon.png" alt="World Brief app icon" class="app-icon">
             <h1>World Brief</h1>
             <div class="eyebrow-pill">Local-first world news</div>
             <p class="hero-tagline">Fifteen minutes a day instead of browsing news sites. ~700 feeds from all 197 nations, grouped into events, placed on a map, ranked, and translated entirely on your own machine. No AI service, no API key, no server of mine anywhere in the loop.</p>
 
-            <a href="world-brief/WorldBrief-1.0.0.dmg" class="btn-download" download>⬇ Download for macOS</a>
+            <a href="https://github.com/PengyueW/world-brief/releases/download/v1.0.0/WorldBrief-1.0.0.dmg" class="btn-download" download>⬇ Download for macOS</a>
             <div class="download-meta">v1.0.0 &nbsp;·&nbsp; 69 MB &nbsp;·&nbsp; macOS 11+ &nbsp;·&nbsp; Apple Silicon &amp; Intel</div>
 
             <div>
@@ -563,7 +565,7 @@
                     <div class="dl-card">
                         <h3>macOS 11+</h3>
                         <div class="dl-note">Drag it into Applications. Closing the window hides the app; the Dock icon brings it back, ⌘Q quits it. The build is unsigned, so the first launch needs a right-click → Open.</div>
-                        <div><a href="world-brief/WorldBrief-1.0.0.dmg" class="btn-dl-sm primary" download>⬇ Download .dmg - 69 MB</a>
+                        <div><a href="https://github.com/PengyueW/world-brief/releases/download/v1.0.0/WorldBrief-1.0.0.dmg" class="btn-dl-sm primary" download>⬇ Download .dmg - 69 MB</a>
                             <div class="dl-hash">
                                 <span class="hash-label">MD5</span>
                                 <span class="hash-value">ac4ffdd31c26058c8f8ee878ec527b4d</span>
@@ -576,7 +578,7 @@
                     <div class="dl-card">
                         <h3>Android 8+</h3>
                         <div class="dl-note">A reader for the copy on your own computer: it can find it on your network for you. It keeps the current brief cached, so it opens instantly and reads offline. The phone never runs the pipeline; clustering 23,000 articles is work for a laptop.</div>
-                        <div><a href="world-brief/WorldBrief-1.0.0.apk" class="btn-dl-sm primary" download>⬇ Download .apk - 1.7 MB</a>
+                        <div><a href="https://github.com/PengyueW/world-brief/releases/download/v1.0.0/WorldBrief-1.0.0.apk" class="btn-dl-sm primary" download>⬇ Download .apk - 1.7 MB</a>
                             <div class="dl-hash">
                                 <span class="hash-label">MD5</span>
                                 <span class="hash-value">c5b0b2e0984393e92d81c76463e491a9</span>
@@ -600,6 +602,7 @@
                     </div>
                 </div>
             </div>
+            <p class="small mt-4 mb-0" style="color: rgba(255,255,255,0.6);">Licensed under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">PolyForm Noncommercial License 1.0.0</a>.</p>
         </div>
     </section>
 

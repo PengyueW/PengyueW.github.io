@@ -65,4 +65,4 @@ The division of labour on each particular code base is described in that project
 ---
 
 © Pengyue Wang. Individual projects carry their own licences where one applies — see
-[`continuum/LICENSE`](https://github.com/PengyueW/continuum/blob/main/LICENSE) (CC BY-NC-SA 4.0) and each project's README.
+[`continuum/LICENSE`](https://github.com/PengyueW/continuum/blob/main/LICENSE) (PolyForm Noncommercial 1.0.0) and each project's README.
