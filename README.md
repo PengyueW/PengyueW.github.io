@@ -27,7 +27,6 @@ Each project page links to its source or README. Some projects have their own re
 | **World Brief** — local-first world news reader, ~700 feeds from 197 nations (Python/FastAPI, vanilla JS, Kotlin) | [`world-brief`](https://github.com/PengyueW/world-brief) | [Page](https://wpygg4125.github.io/projects/world-brief.html) |
 | **Composer-Conditioned Music Generation** — a decoder-only transformer trained from scratch on 68 composers (PyTorch) | [`source/music-ml`](source/music-ml) | [Page](https://wpygg4125.github.io/projects/music-ml.html) |
 | **The Wheel** — six zero-dependency historical maps on one timeline, from the first farmers to today, in eight languages | [`the-wheel`](https://github.com/PengyueW/the-wheel) | [Page](https://wpygg4125.github.io/projects/the-wheel.html) · [Live](https://wpygg4125.github.io/projects/the-wheel/index.html) |
-| **Sheng Tang · 盛唐** — Chinese poetry and prose with offline reading and practice (vanilla JS) | [`shengtang`](https://github.com/PengyueW/shengtang) | [Page](https://pengyuew.github.io/projects/shengtang.html) |
 
 ## How these were built
 
